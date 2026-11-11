@@ -1,0 +1,5 @@
+# Placeholder address. The main controller may change BASE_URL in scripts/build_site.py and rebuild.
+User-agent: *
+Allow: /
+
+Sitemap: https://amy95031.github.io/sitemap.xml
