@@ -108,6 +108,16 @@ ol.papers li::before{counter-increment:p;content:counter(p);position:absolute;le
 .tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;
   background:var(--chip);color:var(--muted);padding:2px 7px;border-radius:2px;margin-left:8px;vertical-align:2px}
 
+figure.pfig{margin:13px 0 0;max-width:430px}
+figure.pfig>a{display:block;text-decoration:none}
+figure.pfig img{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--rule);
+  border-radius:2px;transition:opacity .15s}
+figure.pfig>a:hover img{opacity:.88}
+figure.pfig figcaption{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.5}
+figure.pfig figcaption a{color:inherit}
+figure.pfig figcaption a:hover{color:var(--accent)}
+html[data-theme="dark"] figure.pfig img{padding:7px;box-sizing:border-box}
+
 /* posters */
 figure.pose{margin:0 0 26px}
 figure.pose a{display:block;text-decoration:none;max-width:520px}
@@ -260,11 +270,13 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('cont
       <p class="ptitle">Effects of laughter therapy on depression and anxiety: a dose-response meta-analysis with trial sequential analysis</p>
       <p class="auth"><b>Liu C-Y</b>*, Liu T-H*, Huang C-W, Lai C-C, Lin C-H, Su K-P<span class="tag">Co-first author</span></p>
       <p class="venue"><em>Journal of Psychiatric Research</em> 2026;199:50&ndash;61. <a class="doi" href="https://doi.org/10.1016/j.jpsychires.2026.04.006" target="_blank" rel="noopener">doi:10.1016/j.jpsychires.2026.04.006</a></p>
+      <figure class="pfig"><a data-zoom href="img/wcap2026-laughter-outcomes.png" data-cap="Standardised mean differences for depression, anxiety and stress, from my WCAP 2026 poster."><img loading="lazy" width="860" height="870" src="img/wcap2026-laughter-outcomes.png" alt="Forest plot of standardised mean differences favouring laughter therapy for depression, anxiety and stress"></a><figcaption>From my WCAP 2026 poster &middot; estimates as published in the paper.</figcaption></figure>
     </li>
     <li>
       <p class="ptitle">Risk of falls and delirium associated with dual orexin receptor antagonists versus benzodiazepines and Z-drugs in older adults with dementia</p>
       <p class="auth">Liu T-H, Chu C-C, <b>Liu C-Y</b>, Wu J-Y, Tsai Y-W, Chang H-A, Lai C-C</p>
       <p class="venue"><em>Translational Psychiatry</em>, published online 20 August 2026. <a class="doi" href="https://doi.org/10.1038/s41398-026-04394-8" target="_blank" rel="noopener">doi:10.1038/s41398-026-04394-8</a></p>
+      <figure class="pfig"><a data-zoom href="img/wcap2026-dora-outcomes.png" data-cap="Hazard ratios over 12 months for falls, delirium, hospitalisation, emergency visits and all-cause mortality, from my WCAP 2026 poster."><img loading="lazy" width="860" height="995" src="img/wcap2026-dora-outcomes.png" alt="Forest plot of hazard ratios comparing dual orexin receptor antagonists with benzodiazepines and Z-drugs across five outcomes"></a><figcaption>From my WCAP 2026 poster &middot; estimates as published in the paper.</figcaption></figure>
     </li>
     <li>
       <p class="ptitle">Effectiveness of GLP-1RA vs metformin for diabetes prevention in antipsychotic-treated patients</p>
@@ -275,6 +287,7 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('cont
       <p class="ptitle">Efficacy of vitamin D supplementation in patients diagnosed with depression: a dose&ndash;response meta-analysis of randomized controlled trials</p>
       <p class="auth">Liu H-H, Liu T-H, <b>Liu C-Y</b>, Wu J-Y, Lin C-H, Lai C-C</p>
       <p class="venue"><em>Frontiers in Nutrition</em> 2026;13:1772451. <a class="doi" href="https://doi.org/10.3389/fnut.2026.1772451" target="_blank" rel="noopener">doi:10.3389/fnut.2026.1772451</a></p>
+      <figure class="pfig"><a data-zoom href="img/fnut2026-vitd-dose-response.png" data-cap="Dose&ndash;response relationship between daily vitamin D dose and standardised mean difference in depression severity. Liu H-H et al., Frontiers in Nutrition 2026;13:1772451, Figure 3. CC BY 4.0."><img loading="lazy" width="900" height="536" src="img/fnut2026-vitd-dose-response.png" alt="Dose-response curve of standardised mean difference in depression severity against daily vitamin D dose, lowest around 5,000 IU per day"></a><figcaption>Figure 3, reproduced from the article under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; resized, not otherwise altered.</figcaption></figure>
     </li>
     <li>
       <p class="ptitle">Effects of cochlear implants on depression, anxiety, and insomnia in adults with bilateral sensorineural hearing loss: a three-year retrospective cohort study of 8964 cochlear implant users</p>
@@ -294,9 +307,9 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('cont
 
 <section id="presentations"><div class="wrap">
   <h2>Posters &amp; talks<span class="zh">海報與口頭報告</span></h2>
-  <p class="note">Posters and an oral presentation at international meetings since 2023.
+  <p class="note">Posters and oral presentations at international meetings since 2023.
     Full-size files in the <a href="https://amy95031.github.io/conference-posters/" target="_blank" rel="noopener">poster gallery</a>.</p>
-  <figure class="pose"><a data-zoom href="img/apa2023-poster-session.jpg" data-cap="Poster session, APA 2023, Washington, DC."><img src="img/apa2023-poster-session.jpg" alt="Chia-Yu (Millie) Liu presenting a poster at the APA Convention, Washington, DC, 2023"></a><figcaption>APA 2023 &middot; Washington, DC.</figcaption></figure>
+  <figure class="pose"><a data-zoom href="img/arwa2025-oral.jpg" data-cap="Oral presentation, Association for Reading and Writing in Asia (ARWA) 2025."><img src="img/arwa2025-oral.jpg" alt="Chia-Yu (Millie) Liu giving an oral presentation at the Association for Reading and Writing in Asia meeting, 2025"></a><figcaption>ARWA 2025 &middot; Oral presentation.</figcaption></figure>
   <div class="grid">
     <figure class="p"><a href="https://amy95031.github.io/conference-posters/" target="_blank" rel="noopener"><img loading="lazy" src="https://amy95031.github.io/conference-posters/thumbs/wcap2026-dora-dementia.jpg" alt="Risk of falls and delirium with dual orexin receptor antagonists versus benzodiazepines in older adults with dementia"></a><figcaption>Risk of falls and delirium with dual orexin receptor antagonists versus benzodiazepines in older adults with dementia<span class="m">WCAP 2026 &middot; Sapporo, Japan</span></figcaption></figure>
     <figure class="p"><a href="https://amy95031.github.io/conference-posters/" target="_blank" rel="noopener"><img loading="lazy" src="https://amy95031.github.io/conference-posters/thumbs/wcap2026-laughter-therapy.jpg" alt="Effects of laughter therapy on depression and anxiety: dose-response meta-analysis with trial sequential analysis"></a><figcaption>Effects of laughter therapy on depression and anxiety: dose-response meta-analysis with trial sequential analysis<span class="m">WCAP 2026 &middot; Sapporo, Japan</span></figcaption></figure>
