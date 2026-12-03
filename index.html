@@ -134,6 +134,7 @@ a.cr{display:inline-flex;align-items:flex-start;justify-content:flex-start;text-
   width:fit-content;max-width:var(--crest);align-self:start}
 a.cr img{max-width:100%;max-height:40px;width:auto;height:auto;object-fit:contain;display:block}
 html[data-theme="dark"] a.cr{background:#fff;border-radius:50%;padding:4px;align-self:start}
+html[data-theme="dark"] ul.hon .mark img{background:#fff;border-radius:3px;padding:3px;box-sizing:border-box}
 .role{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);margin:0 0 3px}
 .org{font-size:17.5px;font-weight:600;line-height:1.34;margin:0 0 4px}
 .desc{font-size:14px;color:var(--muted);line-height:1.55;margin:0;max-width:62ch}
@@ -157,9 +158,9 @@ ul.hon li{display:flex;gap:16px;padding:14px 0;border-top:1px solid var(--rule);
 ul.hon li:first-child{border-top:0}
 ul.hon .y{font-size:14px;font-weight:360;color:var(--muted);min-width:76px;flex:0 0 76px;
   font-variant-numeric:lining-nums tabular-nums}
-ul.hon .cert{flex:0 0 56px;text-decoration:none}
-ul.hon .cert img{width:56px;height:40px;object-fit:cover;border:1px solid var(--rule);border-radius:2px;display:block}
-ul.hon .nope{display:block;flex:0 0 56px}
+ul.hon .mark{flex:0 0 72px;align-self:flex-start;display:flex;align-items:flex-start;min-height:22px}
+ul.hon .mark img{max-width:72px;max-height:40px;width:auto;height:auto;object-fit:contain;display:block}
+ul.hon .nope{display:block;flex:0 0 72px}
 ul.hon .t{font-size:16px;line-height:1.45}
 ul.hon .s{color:var(--muted);font-size:13.5px;line-height:1.55;display:block;margin-top:2px}
 
@@ -263,7 +264,7 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('cont
     <li>
       <p class="ptitle">Risk of falls and delirium associated with dual orexin receptor antagonists versus benzodiazepines and Z-drugs in older adults with dementia</p>
       <p class="auth">Liu T-H, Chu C-C, <b>Liu C-Y</b>, Wu J-Y, Tsai Y-W, Chang H-A, Lai C-C</p>
-      <p class="venue"><em>Translational Psychiatry</em> 2026, in press. <a class="doi" href="https://doi.org/10.1038/s41398-026-04394-8" target="_blank" rel="noopener">doi:10.1038/s41398-026-04394-8</a></p>
+      <p class="venue"><em>Translational Psychiatry</em>, published online 20 August 2026. <a class="doi" href="https://doi.org/10.1038/s41398-026-04394-8" target="_blank" rel="noopener">doi:10.1038/s41398-026-04394-8</a></p>
     </li>
     <li>
       <p class="ptitle">Effectiveness of GLP-1RA vs metformin for diabetes prevention in antipsychotic-treated patients</p>
@@ -379,14 +380,15 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('cont
   <h2>Honors, scholarships &amp; grants<span class="zh">獎項與獎助</span></h2>
   <p class="note">Certificates in the <a href="https://amy95031.github.io/honors-certifications/" target="_blank" rel="noopener">certificate gallery</a>.</p>
   <ul class="hon">
-    <li><span class="y">2026</span><a class="cert" href="https://amy95031.github.io/honors-certifications/" target="_blank" rel="noopener"><img loading="lazy" src="https://amy95031.github.io/honors-certifications/thumbs/ucla-bme-quantum-2026.jpg" alt=""></a><span class="t">Ministry of Education scholarship, UCLA summer programme<span class="tag">Scholarship</span><span class="s">Youth Overseas Dream Fund.</span></span></li>
-    <li><span class="y">2024</span><a class="cert" href="https://amy95031.github.io/honors-certifications/" target="_blank" rel="noopener"><img loading="lazy" src="https://amy95031.github.io/honors-certifications/thumbs/jhu-fellows-2024.jpg" alt=""></a><span class="t">Fellows Program in Aging, Hearing and Public Health<span class="tag">Programme</span><span class="s">Johns Hopkins Cochlear Center for Hearing and Public Health.</span></span></li>
-    <li><span class="y">2023&ndash;24</span><a class="cert" href="https://amy95031.github.io/honors-certifications/" target="_blank" rel="noopener"><img loading="lazy" src="https://amy95031.github.io/honors-certifications/thumbs/moe-scholarship-2023.jpg" alt=""></a><span class="t">Ministry of Education full scholarship, study at UW&ndash;Madison<span class="tag">Scholarship</span><span class="s">Study Abroad Programme for Future Scholars in the Humanities and Social Sciences.</span></span></li>
-    <li><span class="y">2023&ndash;24</span><a class="cert" href="https://amy95031.github.io/honors-certifications/" target="_blank" rel="noopener"><img loading="lazy" src="https://amy95031.github.io/honors-certifications/thumbs/visp-uw-madison-2024.jpg" alt=""></a><span class="t">Visiting International Student Program<span class="tag">Programme</span><span class="s">University of Wisconsin&ndash;Madison.</span></span></li>
-    <li><span class="y">2023&ndash;25</span><span class="cert nope"></span><span class="t">NSTC international conference travel grants<span class="tag">Travel grant</span><span class="s">National Science and Technology Council; APA 2023, ICP 2024, ASHA 2024, ICED 2025.</span></span></li>
-    <li><span class="y">2019</span><a class="cert" href="https://amy95031.github.io/honors-certifications/" target="_blank" rel="noopener"><img loading="lazy" src="https://amy95031.github.io/honors-certifications/thumbs/sign-song-champion-2019.jpg" alt=""></a><span class="t">National champion (group), national sign-language song competition<span class="tag">Competition</span></span></li>
-    <li><span class="y">2018&ndash;20</span><span class="cert nope"></span><span class="t">Yin Shu-tian Scholarship, National Tsing Hua University<span class="tag">Scholarship</span><span class="s">Awarded in two consecutive academic years.</span></span></li>
-    <li><span class="y">2017</span><a class="cert" href="https://amy95031.github.io/honors-certifications/" target="_blank" rel="noopener"><img loading="lazy" src="https://amy95031.github.io/honors-certifications/thumbs/kanagawa-best-oral-2017.jpg" alt=""></a><span class="t">Best Oral Presentation, International Kanagawa Science Forum<span class="tag">Award</span><span class="s">Kanagawa, Japan.</span></span></li>
+    <li><span class="y">2026</span><span class="mark"><img loading="lazy" src="img/logo/moe.png" alt=""></span><span class="t">Ministry of Education scholarship, UCLA summer programme<span class="tag">Scholarship</span><span class="s">Youth Overseas Dream Fund.</span></span></li>
+    <li><span class="y">2025</span><span class="mark"><img loading="lazy" src="img/logo/hms.png" alt=""></span><span class="t">Clinical Care for Autistic Adults<span class="tag">Certificate</span><span class="s">Continuing medical education course, Harvard Medical School.</span></span></li>
+    <li><span class="y">2024</span><span class="mark"><img loading="lazy" src="img/logo/jhu.png" alt=""></span><span class="t">Fellows Program in Aging, Hearing and Public Health<span class="tag">Programme</span><span class="s">Johns Hopkins Cochlear Center for Hearing and Public Health.</span></span></li>
+    <li><span class="y">2023&ndash;24</span><span class="mark"><img loading="lazy" src="img/logo/moe.png" alt=""></span><span class="t">Ministry of Education full scholarship, study at UW&ndash;Madison<span class="tag">Scholarship</span><span class="s">Study Abroad Programme for Future Scholars in the Humanities and Social Sciences.</span></span></li>
+    <li><span class="y">2023&ndash;24</span><span class="mark"><img loading="lazy" src="img/logo/wisc.png" alt=""></span><span class="t">Visiting International Student Program<span class="tag">Programme</span><span class="s">University of Wisconsin&ndash;Madison.</span></span></li>
+    <li><span class="y">2023&ndash;25</span><span class="mark"><img loading="lazy" src="img/logo/nstc.png" alt=""></span><span class="t">NSTC international conference travel grants<span class="tag">Travel grant</span><span class="s">National Science and Technology Council; APA 2023, ICP 2024, ASHA 2024, ICED 2025.</span></span></li>
+    <li><span class="y">2019</span><span class="mark nope"></span><span class="t">National champion (group), national sign-language song competition<span class="tag">Competition</span></span></li>
+    <li><span class="y">2018&ndash;20</span><span class="mark"><img loading="lazy" src="img/logo/nthu.png" alt=""></span><span class="t">Yin Shu-tian Scholarship, National Tsing Hua University<span class="tag">Scholarship</span><span class="s">Awarded in two consecutive academic years.</span></span></li>
+    <li><span class="y">2017</span><span class="mark nope"></span><span class="t">Best Oral Presentation, International Kanagawa Science Forum<span class="tag">Award</span><span class="s">Kanagawa, Japan.</span></span></li>
   </ul>
 </div></section>
 
