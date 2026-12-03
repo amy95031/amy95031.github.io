@@ -5,13 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chia-Yu (Millie) Liu</title>
 <meta name="description" content="Chia-Yu (Millie) Liu — hearing, language and mental health research. Incoming doctoral student, Institute of Brain Science, National Yang Ming Chiao Tung University.">
+<meta name="theme-color" content="#fffdfa">
+<link rel="preload" as="font" type="font/woff2" href="type/newsreader.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="type/franklin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="type/zh-serif-1.woff2" crossorigin>
 <style>
-@font-face{font-family:Franklin;src:url(type/franklin.woff2) format('woff2');font-weight:400 600;font-display:swap}
-@font-face{font-family:Newsreader;src:url(type/newsreader.woff2) format('woff2');font-weight:400 600;font-display:swap}
+@font-face{font-family:Franklin;src:url(type/franklin.woff2) format('woff2');font-weight:100 900;font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Newsreader;src:url(type/newsreader.woff2) format('woff2');font-weight:200 800;font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:HanSerif;src:url(type/zh-serif-1.woff2) format('woff2');font-weight:200 900;font-display:swap;
+  unicode-range:U+4EE5,U+520A,U+5289,U+52A9,U+53E3,U+544A,U+5831,U+5916,U+5A92,U+5B78,U+5BB6,U+5C08,U+6587,U+66F8,U+671F,U+6B77,U+6D77,U+734E,U+745C,U+7814,U+7A76,U+7AE0,U+7BC0,U+7D93,U+8207,U+8AD6,U+9805,U+982D,U+9AD4}
 :root{
   --bg:#fffdfa; --fg:#1a1a18; --muted:#6b6963; --rule:#e4e0d8;
   --card:#f7f4ee; --accent:#8a5a2b; --chip:#eeeae1;
-  --max:880px;
+  --max:880px; --rail:116px; --crest:56px; --gut:18px;
+  --serif:Newsreader,HanSerif,"Noto Serif CJK TC","Source Han Serif TC","Songti TC",PMingLiU,Georgia,serif;
+  --sans:Franklin,"PingFang TC","Noto Sans CJK TC","Source Han Sans TC","Microsoft JhengHei",system-ui,sans-serif;
 }
 html[data-theme="dark"]{
   --bg:#14140f; --fg:#eceae4; --muted:#9a978e; --rule:#2e2d27;
@@ -21,117 +31,189 @@ html[data-theme="dark"]{
 html{scroll-behavior:smooth;scroll-padding-top:62px}
 body{
   margin:0;background:var(--bg);color:var(--fg);
-  font-family:Franklin,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;
-  font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;
+  font-family:var(--serif);
+  font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  font-variant-numeric:lining-nums;
 }
-a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rule);transition:border-color .15s}
-a:hover{border-bottom-color:var(--accent)}
+h1,h2,.ptitle,.org,ul.hon .t{text-wrap:balance}
+.bio,.desc,.note,ul.hon .s,figcaption{text-wrap:pretty}
+
+/* links */
+a{color:inherit;text-decoration:underline 1px;text-decoration-color:var(--rule);
+  text-decoration-color:color-mix(in srgb,currentColor 38%,transparent);
+  text-underline-offset:.2em;transition:text-decoration-color .15s,color .15s}
+a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:2px solid var(--fg);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:12px;top:-60px;z-index:60;font-family:var(--sans);font-size:13px;
+  background:var(--bg);border:1px solid var(--rule);padding:8px 12px;border-radius:3px;text-decoration:none}
+.skip:focus{top:10px}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
 
+/* sans roles: interface and metadata */
+nav.top a,#themeBtn,.links a,.tag,.role,.auth,.venue,.doi,.note,.desc,
+ul.hon .s,figcaption,footer,.gal-count,.gal-bar button,.viewer-cap,.viewer-x,.skip{font-family:var(--sans)}
+
 /* nav */
-nav.top{
-  position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);
-  backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--rule);
-}
+nav.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--rule)}
 nav.top .wrap{display:flex;align-items:center;gap:22px;height:54px;overflow-x:auto;scrollbar-width:none}
 nav.top .wrap::-webkit-scrollbar{display:none}
-nav.top a{font-size:13.5px;color:var(--muted);border:0;white-space:nowrap}
+nav.top a{font-size:13.5px;font-weight:500;color:var(--muted);text-decoration:none;white-space:nowrap}
 nav.top a:hover{color:var(--fg)}
-#themeBtn{margin-left:auto;background:0;border:0;cursor:pointer;color:var(--muted);font:inherit;font-size:16px;padding:4px 6px;line-height:1}
+#themeBtn{margin-left:auto;background:0;border:0;cursor:pointer;color:var(--muted);font-size:16px;padding:4px 6px;line-height:1}
 #themeBtn:hover{color:var(--fg)}
 
 /* hero */
 header.hero{padding:58px 0 42px;border-bottom:1px solid var(--rule)}
 .hero-grid{display:grid;grid-template-columns:1fr 196px;gap:40px;align-items:start}
-h1{font-family:Newsreader,Georgia,"Songti TC",serif;font-weight:600;font-size:40px;line-height:1.12;margin:0 0 14px;letter-spacing:-.015em}
-h1 .zh{font-size:21px;color:var(--muted);font-weight:400;margin-left:12px;letter-spacing:.02em}
-.bio{font-size:16.5px;max-width:60ch;margin:0 0 20px}
-.bio a{border-bottom:1px solid var(--accent);color:var(--fg)}
+h1{font-weight:400;font-size:clamp(38px,4.6vw,56px);line-height:.99;margin:0 0 18px;
+  letter-spacing:-.022em;font-variation-settings:"opsz" 72}
+h1 .zh{font-size:.34em;color:var(--muted);font-weight:400;margin-left:.5em;letter-spacing:.04em;
+  font-variation-settings:normal}
+.bio{font-size:clamp(17px,1.4vw,19.5px);line-height:1.56;max-width:60ch;margin:0 0 22px}
+.bio .imark{display:inline-block;width:1.12em;height:1.12em;margin:0 .22em 0 .04em;
+  vertical-align:-.22em;object-fit:contain}
+html[data-theme="dark"] .bio .imark{border-radius:50%;background:#fff;box-shadow:0 0 0 2px #fff}
+.bio .join{white-space:nowrap}
 .links{display:flex;flex-wrap:wrap;gap:18px;font-size:14px}
-.links a{color:var(--muted);border:0;border-bottom:1px solid transparent;padding-bottom:1px}
+.links a{color:var(--muted);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:1px}
 .links a:hover{color:var(--fg);border-bottom-color:var(--accent)}
 .portrait{margin:0}
+.portrait a{display:block;text-decoration:none}
 .portrait img{width:100%;aspect-ratio:1/1.18;object-fit:cover;border-radius:3px;border:1px solid var(--rule);display:block}
 .portrait figcaption{font-size:11.5px;color:var(--muted);margin-top:7px;text-align:center}
 
 /* sections */
-section{padding:44px 0;border-bottom:1px solid var(--rule)}
+section{padding:46px 0;border-bottom:1px solid var(--rule)}
 section:last-of-type{border-bottom:0}
-h2{font-family:Newsreader,Georgia,"Songti TC",serif;font-weight:600;font-size:25px;margin:0 0 6px;letter-spacing:-.01em}
-h2 .zh{font-size:14px;color:var(--muted);font-weight:400;margin-left:10px;letter-spacing:.03em}
-.note{color:var(--muted);font-size:13.5px;margin:0 0 24px}
+h2{font-weight:680;font-size:clamp(24px,2.7vw,32px);line-height:1.14;margin:0 0 6px;letter-spacing:-.012em}
+h2 .zh{font-size:.45em;color:var(--muted);font-weight:400;margin-left:.6em;letter-spacing:.04em}
+.note{color:var(--muted);font-size:13.5px;line-height:1.55;margin:0 0 26px}
+h3.sub{font-weight:680;font-size:20px;letter-spacing:-.01em;margin:36px 0 6px}
+h3.sub .zh{font-size:.6em;color:var(--muted);font-weight:400;margin-left:.6em;letter-spacing:.04em}
 
 /* papers */
 ol.papers{list-style:none;padding:0;margin:0;counter-reset:p}
-ol.papers li{padding:16px 0 16px 34px;border-top:1px solid var(--rule);position:relative}
+ol.papers li{padding:17px 0 17px 34px;border-top:1px solid var(--rule);position:relative}
 ol.papers li:first-child{border-top:0}
-ol.papers li::before{counter-increment:p;content:counter(p);position:absolute;left:0;top:18px;
-  font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
-.ptitle{font-family:Newsreader,Georgia,"Songti TC",serif;font-size:17.5px;line-height:1.35;margin:0 0 5px}
+ol.papers li::before{counter-increment:p;content:counter(p);position:absolute;left:0;top:21px;
+  font-family:var(--serif);font-size:14px;font-weight:360;color:var(--muted);font-variant-numeric:tabular-nums}
+.ptitle{font-size:18px;font-weight:600;line-height:1.35;margin:0 0 6px}
 .auth{font-size:13.5px;color:var(--muted);margin:0 0 5px}
 .auth b{color:var(--fg);font-weight:600}
 .venue{font-size:13.5px;margin:0}
 .venue em{font-style:italic}
-.doi{font-size:12.5px;color:var(--muted);border:0}
-.doi:hover{color:var(--accent)}
-.tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;
-  background:var(--chip);color:var(--muted);padding:2px 7px;border-radius:2px;margin-left:8px;vertical-align:1px}
+.doi{font-size:12.5px;color:var(--muted);text-decoration:none;border-bottom:1px solid transparent}
+.doi:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;
+  background:var(--chip);color:var(--muted);padding:2px 7px;border-radius:2px;margin-left:8px;vertical-align:2px}
 
 /* posters */
 figure.pose{margin:0 0 26px}
-figure.pose img{width:100%;max-width:520px;border:1px solid var(--rule);border-radius:2px;display:block}
+figure.pose a{display:block;text-decoration:none;max-width:520px}
+figure.pose img{width:100%;border:1px solid var(--rule);border-radius:2px;display:block;transition:opacity .15s}
+figure.pose a:hover img{opacity:.88}
 figure.pose figcaption{font-size:12px;color:var(--muted);margin-top:7px}
 
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:22px}
 figure.p{margin:0}
 figure.p img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;border:1px solid var(--rule);
   border-radius:2px;background:var(--card);display:block;transition:opacity .15s}
-figure.p a{border:0;display:block}
+figure.p a{text-decoration:none;display:block}
 figure.p a:hover img{opacity:.82}
-figcaption{font-size:12.5px;line-height:1.45;margin-top:9px}
+figcaption{font-size:12.5px;line-height:1.5;margin-top:9px}
 figcaption .m{color:var(--muted);display:block;margin-top:3px;font-size:11.5px}
 
-/* timeline */
-.tl{display:grid;grid-template-columns:132px 1fr;gap:0 26px}
-.tl .yr{font-size:12.5px;color:var(--muted);padding:16px 0 0;font-variant-numeric:tabular-nums;line-height:1.45}
-.tl .lg{display:block;height:22px;width:auto;max-width:126px;object-fit:contain;object-position:left;margin:0 0 9px;opacity:.9}
-@media(max-width:700px){.tl .lg{margin-bottom:6px}}
-.tl .it{padding:16px 0;border-top:1px solid var(--rule)}
-.tl .yr{border-top:1px solid var(--rule)}
-.tl .yr:first-of-type,.tl .it:first-of-type{border-top:0}
-.role{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);margin:0 0 3px}
-.org{font-family:Newsreader,Georgia,"Songti TC",serif;font-size:17px;margin:0 0 4px}
-.desc{font-size:14px;color:var(--muted);margin:0;max-width:62ch}
+/* education & experience */
+.stage{display:grid;grid-template-columns:var(--rail) var(--crest) minmax(0,1fr);gap:0 var(--gut);
+  padding:19px 0;border-top:1px solid var(--rule)}
+.stage:first-of-type{border-top:0}
+.yr{font-size:14px;font-weight:360;color:var(--muted);line-height:1.4;
+  font-variant-numeric:lining-nums tabular-nums}
+a.cr{display:inline-flex;align-items:flex-start;justify-content:flex-start;text-decoration:none;
+  width:fit-content;max-width:var(--crest);align-self:start}
+a.cr img{max-width:100%;max-height:40px;width:auto;height:auto;object-fit:contain;display:block}
+html[data-theme="dark"] a.cr{background:#fff;border-radius:50%;padding:4px;align-self:start}
+.role{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);margin:0 0 3px}
+.org{font-size:17.5px;font-weight:600;line-height:1.34;margin:0 0 4px}
+.desc{font-size:14px;color:var(--muted);line-height:1.55;margin:0;max-width:62ch}
 
-.shots{display:flex;gap:8px;margin:12px 0 0;flex-wrap:wrap}
-.shots img{height:112px;width:auto;max-width:190px;object-fit:cover;border:1px solid var(--rule);border-radius:2px;display:block}
-@media(max-width:700px){.shots img{height:84px}}
+/* carousel */
+.gal{margin:14px 0 0;max-width:420px}
+.gal-strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
+  border:1px solid var(--rule);border-radius:3px;background:var(--card)}
+.gal-strip::-webkit-scrollbar{display:none}
+.gal-item{flex:0 0 100%;scroll-snap-align:start;text-decoration:none;display:block}
+.gal-item img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+.gal-bar{display:flex;align-items:center;gap:10px;margin-top:8px}
+.gal-bar button{background:0;border:1px solid var(--rule);border-radius:50%;width:28px;height:28px;
+  cursor:pointer;color:var(--muted);font-size:13px;line-height:1;padding:0;display:grid;place-items:center}
+.gal-bar button:hover{color:var(--fg);border-color:var(--accent)}
+.gal-count{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
 
-/* honors */
-ul.hon .cert{flex:0 0 56px}
-ul.hon .cert img{width:56px;height:40px;object-fit:cover;border:1px solid var(--rule);border-radius:2px;display:block}
-ul.hon a.cert{border:0}
-ul.hon .nope{display:block;width:56px}
-
+/* list rows: honors, press, beyond */
 ul.hon{list-style:none;padding:0;margin:0}
-ul.hon li{display:flex;gap:16px;padding:13px 0;border-top:1px solid var(--rule);align-items:baseline}
+ul.hon li{display:flex;gap:16px;padding:14px 0;border-top:1px solid var(--rule);align-items:baseline}
 ul.hon li:first-child{border-top:0}
-ul.hon .y{font-size:12.5px;color:var(--muted);min-width:72px;font-variant-numeric:tabular-nums}
-ul.hon .t{font-size:15px}
-ul.hon .s{color:var(--muted);font-size:13.5px;display:block}
+ul.hon .y{font-size:14px;font-weight:360;color:var(--muted);min-width:76px;flex:0 0 76px;
+  font-variant-numeric:lining-nums tabular-nums}
+ul.hon .cert{flex:0 0 56px;text-decoration:none}
+ul.hon .cert img{width:56px;height:40px;object-fit:cover;border:1px solid var(--rule);border-radius:2px;display:block}
+ul.hon .nope{display:block;flex:0 0 56px}
+ul.hon .t{font-size:16px;line-height:1.45}
+ul.hon .s{color:var(--muted);font-size:13.5px;line-height:1.55;display:block;margin-top:2px}
+
+/* lightbox */
+dialog.viewer{border:0;padding:0;background:0;max-width:94vw;max-height:94vh;width:min(1100px,94vw)}
+dialog.viewer::backdrop{background:rgba(10,10,8,.88)}
+.viewer-body{position:relative;display:grid;gap:10px}
+dialog.viewer img{display:block;max-width:100%;max-height:78vh;margin:0 auto;border-radius:3px;background:#222}
+.viewer-cap{color:#e8e6e1;font-size:12.5px;line-height:1.5;margin:0;text-align:center}
+.viewer-x,.viewer-prev,.viewer-next{position:absolute;background:rgba(0,0,0,.5);color:#fff;border:0;cursor:pointer;
+  border-radius:50%;width:38px;height:38px;font-size:15px;line-height:1;display:grid;place-items:center}
+.viewer-x{top:8px;right:8px}
+.viewer-prev{left:8px;top:50%;transform:translateY(-50%)}
+.viewer-next{right:8px;top:50%;transform:translateY(-50%)}
+.viewer-x:hover,.viewer-prev:hover,.viewer-next:hover{background:rgba(0,0,0,.78)}
+dialog.viewer[data-lone] .viewer-prev,dialog.viewer[data-lone] .viewer-next{display:none}
 
 footer{padding:34px 0 60px;color:var(--muted);font-size:12.5px}
+
+@media(min-width:900px){
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;align-items:start}
+}
+@media(max-width:760px){
+  body{font-size:17px}
+}
 @media(max-width:700px){
   .hero-grid{grid-template-columns:1fr}
   .portrait{max-width:170px}
-  h1{font-size:32px}
-  .tl{grid-template-columns:1fr;gap:0}
-  .tl .yr{border-top:1px solid var(--rule);padding:14px 0 0}
-  .tl .it{border-top:0;padding:4px 0 16px}
+  h1 .zh{display:block;margin-left:0;margin-top:6px}
+  .stage{grid-template-columns:44px minmax(0,1fr);gap:0 14px}
+  .stage>.yr{grid-column:1/-1;margin-bottom:9px}
+  a.cr{max-width:44px}
+  a.cr img{max-height:36px}
+  .gal{max-width:none}
+  ul.hon li{flex-wrap:wrap;gap:10px 14px}
+  ul.hon .y{flex:0 0 auto;min-width:0}
+  ul.hon .t{flex:1 1 100%}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation:none!important;transition:none!important}
 }
 </style>
+<script>
+(function(){var d=document.documentElement,k='theme',s=null;
+try{s=localStorage.getItem(k)}catch(e){}
+var t=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+d.setAttribute('data-theme',t);
+var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',t==='dark'?'#14140f':'#fffdfa');})();
+</script>
 </head>
 <body>
+
+<a class="skip" href="#main">Skip to content</a>
 
 <nav class="top"><div class="wrap">
   <a href="#papers">Papers</a>
@@ -139,6 +221,7 @@ footer{padding:34px 0 60px;color:var(--muted);font-size:12.5px}
   <a href="#experience">Education &amp; experience</a>
   <a href="#honors">Honors</a>
   <a href="#beyond">Beyond research</a>
+  <a href="#press">Press</a>
   <button id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
 </div></nav>
 
@@ -148,12 +231,12 @@ footer{padding:34px 0 60px;color:var(--muted);font-size:12.5px}
     <p class="bio">I work on hearing, language and mental health. My research uses
       <a href="#papers">meta-analysis</a> and large health datasets, and I have worked on behavioural and
       EEG studies of language and cognition. I completed an M.S. in Audiology and Speech-Language Pathology at
-      <a href="https://www.asia.edu.tw/" target="_blank" rel="noopener">Asia University</a> in January 2026,
+      <a href="https://www.asia.edu.tw/" target="_blank" rel="noopener"><span class="join"><img class="imark" src="img/logo/asia.png" width="48" height="48" alt="">Asia</span> University</a> in January 2026,
       and I begin doctoral study at the
-      <a href="https://ibs.nycu.edu.tw/" target="_blank" rel="noopener">Institute of Brain Science</a>,
+      <a href="https://ibs.nycu.edu.tw/" target="_blank" rel="noopener"><span class="join"><img class="imark" src="img/logo/nycu.png" width="48" height="48" alt="">Institute</span> of Brain Science</a>,
       National Yang Ming Chiao Tung University, in September 2027. Before that I read Educational Psychology
-      and Counseling at <a href="https://www.nthu.edu.tw/" target="_blank" rel="noopener">National Tsing Hua University</a>
-      and spent a year at the <a href="https://csd.wisc.edu/" target="_blank" rel="noopener">University of Wisconsin&ndash;Madison</a>
+      and Counseling at <a href="https://www.nthu.edu.tw/" target="_blank" rel="noopener"><span class="join"><img class="imark" src="img/logo/nthu.png" width="48" height="48" alt="">National</span> Tsing Hua University</a>
+      and spent a year at the <a href="https://csd.wisc.edu/" target="_blank" rel="noopener"><span class="join"><img class="imark" src="img/logo/wisc.png" width="48" height="48" alt="">University</span> of Wisconsin&ndash;Madison</a>
       on a Ministry of Education scholarship.</p>
     <nav class="links">
       <a href="https://orcid.org/0000-0002-3017-9916" target="_blank" rel="noopener">ORCID</a>
@@ -163,10 +246,10 @@ footer{padding:34px 0 60px;color:var(--muted);font-size:12.5px}
       <a href="https://amy95031.github.io/honors-certifications/" target="_blank" rel="noopener">Certificates</a>
     </nav>
   </div>
-  <figure class="portrait"><img src="img/hero-presenting.jpg" alt="Chia-Yu (Millie) Liu presenting during the UCLA programme, 2026"><figcaption>UCLA programme, 2026</figcaption></figure>
+  <figure class="portrait"><a data-zoom href="img/hero-presenting.jpg" data-cap="Presenting during the UCLA programme, 2026."><img src="img/hero-presenting.jpg" alt="Chia-Yu (Millie) Liu presenting during the UCLA programme, 2026"></a><figcaption>UCLA programme, 2026</figcaption></figure>
 </div></header>
 
-<main>
+<main id="main">
 
 <section id="papers"><div class="wrap">
   <h2>Papers<span class="zh">期刊論文</span></h2>
@@ -198,7 +281,7 @@ footer{padding:34px 0 60px;color:var(--muted);font-size:12.5px}
       <p class="venue"><em>Cochlear Implants International</em> 2026;27(1):2&ndash;10. <a class="doi" href="https://doi.org/10.1080/14670100.2025.2602323" target="_blank" rel="noopener">doi:10.1080/14670100.2025.2602323</a></p>
     </li>
   </ol>
-  <h2 style="font-size:19px;margin:34px 0 6px">Book chapter<span class="zh">專書章節</span></h2>
+  <h3 class="sub">Book chapter<span class="zh">專書章節</span></h3>
   <ol class="papers">
     <li>
       <p class="ptitle">&ldquo;How much milk tea is in the tea bucket?&rdquo; Case study of a Taiwanese deaf teacher teaching primary arithmetic word problems</p>
@@ -212,7 +295,7 @@ footer{padding:34px 0 60px;color:var(--muted);font-size:12.5px}
   <h2>Posters &amp; talks<span class="zh">海報與口頭報告</span></h2>
   <p class="note">Posters and an oral presentation at international meetings since 2023.
     Full-size files in the <a href="https://amy95031.github.io/conference-posters/" target="_blank" rel="noopener">poster gallery</a>.</p>
-  <figure class="pose"><img src="img/apa2023-poster-session.jpg" alt="Chia-Yu (Millie) Liu presenting a poster at the APA Convention, Washington, DC, 2023"><figcaption>APA 2023 &middot; Washington, DC.</figcaption></figure>
+  <figure class="pose"><a data-zoom href="img/apa2023-poster-session.jpg" data-cap="Poster session, APA 2023, Washington, DC."><img src="img/apa2023-poster-session.jpg" alt="Chia-Yu (Millie) Liu presenting a poster at the APA Convention, Washington, DC, 2023"></a><figcaption>APA 2023 &middot; Washington, DC.</figcaption></figure>
   <div class="grid">
     <figure class="p"><a href="https://amy95031.github.io/conference-posters/" target="_blank" rel="noopener"><img loading="lazy" src="https://amy95031.github.io/conference-posters/thumbs/wcap2026-dora-dementia.jpg" alt="Risk of falls and delirium with dual orexin receptor antagonists versus benzodiazepines in older adults with dementia"></a><figcaption>Risk of falls and delirium with dual orexin receptor antagonists versus benzodiazepines in older adults with dementia<span class="m">WCAP 2026 &middot; Sapporo, Japan</span></figcaption></figure>
     <figure class="p"><a href="https://amy95031.github.io/conference-posters/" target="_blank" rel="noopener"><img loading="lazy" src="https://amy95031.github.io/conference-posters/thumbs/wcap2026-laughter-therapy.jpg" alt="Effects of laughter therapy on depression and anxiety: dose-response meta-analysis with trial sequential analysis"></a><figcaption>Effects of laughter therapy on depression and anxiety: dose-response meta-analysis with trial sequential analysis<span class="m">WCAP 2026 &middot; Sapporo, Japan</span></figcaption></figure>
@@ -228,49 +311,101 @@ footer{padding:34px 0 60px;color:var(--muted);font-size:12.5px}
 
 <section id="experience"><div class="wrap">
   <h2>Education &amp; experience<span class="zh">學歷與經歷</span></h2>
-  <div class="tl">
-    <div class="yr"><img class="lg" src="img/logo/nycu.png" alt="National Yang Ming Chiao Tung University"> Sep 2027 &ndash;</div>
+
+  <article class="stage">
+    <div class="yr">Sep 2027 &ndash;</div>
+    <a class="cr" href="https://www.nycu.edu.tw/" target="_blank" rel="noopener" aria-label="National Yang Ming Chiao Tung University"><img src="img/logo/nycu.png" alt=""></a>
     <div class="it"><p class="role">Doctoral study</p><p class="org">Institute of Brain Science, National Yang Ming Chiao Tung University</p><p class="desc">Admitted to the audiology and speech-language group; entering September 2027.</p></div>
-    <div class="yr"><img class="lg" src="img/logo/ucla.png" alt="UCLA"> Jul &ndash; Sep 2026</div>
+  </article>
+
+  <article class="stage">
+    <div class="yr">Jul &ndash; Sep 2026</div>
+    <a class="cr" href="https://www.ucla.edu/" target="_blank" rel="noopener" aria-label="University of California, Los Angeles"><img src="img/logo/ucla.png" alt=""></a>
     <div class="it"><p class="role">Programme</p><p class="org">Biomedical Engineering &times; Quantum Science Elite Program, UCLA</p><p class="desc">Ministry of Education Youth Overseas Dream scholarship. Mentor: Dean Hung-Rong Yen.</p>
-    <div class="shots"><img loading="lazy" src="img/ucla-banner.jpg" alt="UCLA Elite Program banner"><img loading="lazy" src="img/ucla-group.jpg" alt="Programme participants at UCLA"><img loading="lazy" src="img/ucla-certificate.jpg" alt="Receiving the certificate of completion"></div></div>
-    <div class="yr"><img class="lg" src="img/logo/asia.png" alt="Asia University"> Aug 2022 &ndash; Jan 2026</div>
+      <div class="gal" data-gallery>
+        <div class="gal-strip">
+          <a class="gal-item" data-zoom href="img/ucla-banner.jpg" data-cap="Programme banner, UCLA, 2026."><img loading="lazy" src="img/ucla-banner.jpg" alt="Banner for the elite programme at UCLA"></a>
+          <a class="gal-item" data-zoom href="img/ucla-group.jpg" data-cap="Programme participants, UCLA, 2026."><img loading="lazy" src="img/ucla-group.jpg" alt="Programme participants at UCLA"></a>
+          <a class="gal-item" data-zoom href="img/ucla-certificate.jpg" data-cap="Certificate of completion, UCLA, 2026."><img loading="lazy" src="img/ucla-certificate.jpg" alt="Receiving the certificate of completion"></a>
+        </div>
+        <div class="gal-bar">
+          <button type="button" data-prev aria-label="Previous photo">&#8592;</button>
+          <button type="button" data-next aria-label="Next photo">&#8594;</button>
+          <span class="gal-count" aria-live="polite">1 / 3</span>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="stage">
+    <div class="yr">Aug 2022 &ndash; Jan 2026</div>
+    <a class="cr" href="https://www.asia.edu.tw/" target="_blank" rel="noopener" aria-label="Asia University"><img src="img/logo/asia.png" alt=""></a>
     <div class="it"><p class="role">M.S.</p><p class="org">Audiology and Speech-Language Pathology, Asia University</p><p class="desc">Thesis: meta-analyses of phonological-based and auditory-based training effects on school-aged children with reading difficulties. Advisor Dr. Yu-Hsien Wang, co-advisor Dr. Sheng-Hwa Chen. Degree conferred January 2026.</p></div>
-    <div class="yr"><img class="lg" src="img/logo/ntnu.png" alt="National Taiwan Normal University"> Feb &ndash; May 2024</div>
+  </article>
+
+  <article class="stage">
+    <div class="yr">Feb &ndash; May 2024</div>
+    <a class="cr" href="https://www.ntnu.edu.tw/" target="_blank" rel="noopener" aria-label="National Taiwan Normal University"><img src="img/logo/ntnu.png" alt=""></a>
     <div class="it"><p class="role">Research assistant</p><p class="org">Special Education Center, National Taiwan Normal University</p><p class="desc">Translation and localisation of <em>Mind Reader</em> theory-of-mind teaching materials; data management and analysis for a longitudinal study of theory-of-mind development in children with hearing loss.</p></div>
-    <div class="yr"><img class="lg" src="img/logo/wisc.png" alt="University of Wisconsin&ndash;Madison"> Sep 2023 &ndash; May 2024</div>
+  </article>
+
+  <article class="stage">
+    <div class="yr">Sep 2023 &ndash; May 2024</div>
+    <a class="cr" href="https://www.wisc.edu/" target="_blank" rel="noopener" aria-label="University of Wisconsin&ndash;Madison"><img src="img/logo/wisc.png" alt=""></a>
     <div class="it"><p class="role">Visiting student</p><p class="org">Communication Sciences and Disorders, University of Wisconsin&ndash;Madison</p><p class="desc">Visiting International Student Program; 18 graduate credits, Ministry of Education full scholarship. Attended the Cognitive-Communication in Aging and Neurogenic Disorders Laboratory as a special student.</p></div>
-    <div class="yr"><img class="lg" src="img/logo/asia.png" alt="Asia University"> Oct 2022 &ndash; May 2023</div>
+  </article>
+
+  <article class="stage">
+    <div class="yr">Oct 2022 &ndash; May 2023</div>
+    <a class="cr" href="https://www.asia.edu.tw/" target="_blank" rel="noopener" aria-label="Asia University"><img src="img/logo/asia.png" alt=""></a>
     <div class="it"><p class="role">Research assistant</p><p class="org">Aphasia research, Audiology and Speech-Language Pathology, Asia University</p><p class="desc">EEG, eye-tracking and behavioural studies in adults with aphasia; participant testing, data collection, statistical analysis in R and SPSS; contributed to manuscript preparation.</p></div>
-    <div class="yr"><img class="lg" src="img/logo/nthu.png" alt="National Tsing Hua University"> Sep 2019 &ndash; Sep 2021</div>
+  </article>
+
+  <article class="stage">
+    <div class="yr">Sep 2019 &ndash; Sep 2021</div>
+    <a class="cr" href="https://www.nthu.edu.tw/" target="_blank" rel="noopener" aria-label="National Tsing Hua University"><img src="img/logo/nthu.png" alt=""></a>
     <div class="it"><p class="role">Research assistant</p><p class="org">CHAN Lab, Institute of Learning Sciences and Technologies, NTHU</p><p class="desc">Behavioural studies; assisted with EEG and fMRI studies of humour processing, emotion regulation and theory of mind. Participant recruitment and testing, data coding, preliminary analysis.</p></div>
-    <div class="yr"><img class="lg" src="img/logo/nthu.png" alt="National Tsing Hua University"> Sep 2018 &ndash; Jun 2022</div>
+  </article>
+
+  <article class="stage">
+    <div class="yr">Sep 2018 &ndash; Jun 2022</div>
+    <a class="cr" href="https://www.nthu.edu.tw/" target="_blank" rel="noopener" aria-label="National Tsing Hua University"><img src="img/logo/nthu.png" alt=""></a>
     <div class="it"><p class="role">B.Ed.</p><p class="org">Educational Psychology and Counseling, National Tsing Hua University</p><p class="desc">Thesis: the theory of mind, emotion evaluation, social reference, and humor styles of gelotophobes. Supervisor Prof. Yu-Chen Chan.</p></div>
-  </div>
+  </article>
+
 </div></section>
 
 <section id="honors"><div class="wrap">
   <h2>Honors, scholarships &amp; grants<span class="zh">獎項與獎助</span></h2>
   <p class="note">Certificates in the <a href="https://amy95031.github.io/honors-certifications/" target="_blank" rel="noopener">certificate gallery</a>.</p>
   <ul class="hon">
-    <li><span class="y">2026</span><a class="cert" href="https://amy95031.github.io/honors-certifications/" target="_blank" rel="noopener"><img loading="lazy" src="https://amy95031.github.io/honors-certifications/thumbs/ucla-bme-quantum-2026.jpg" alt=""></a><span class="t">Ministry of Education scholarship, UCLA summer programme<span class="s">Youth Overseas Dream Fund.</span></span></li>
-    <li><span class="y">2024</span><a class="cert" href="https://amy95031.github.io/honors-certifications/" target="_blank" rel="noopener"><img loading="lazy" src="https://amy95031.github.io/honors-certifications/thumbs/jhu-fellows-2024.jpg" alt=""></a><span class="t">Fellows Program in Aging, Hearing and Public Health<span class="s">Johns Hopkins Cochlear Center for Hearing and Public Health.</span></span></li>
-    <li><span class="y">2023&ndash;24</span><a class="cert" href="https://amy95031.github.io/honors-certifications/" target="_blank" rel="noopener"><img loading="lazy" src="https://amy95031.github.io/honors-certifications/thumbs/moe-scholarship-2023.jpg" alt=""></a><span class="t">Ministry of Education full scholarship, study at UW&ndash;Madison<span class="s">Study Abroad Programme for Future Scholars in the Humanities and Social Sciences.</span></span></li>
-    <li><span class="y">2023&ndash;24</span><a class="cert" href="https://amy95031.github.io/honors-certifications/" target="_blank" rel="noopener"><img loading="lazy" src="https://amy95031.github.io/honors-certifications/thumbs/visp-uw-madison-2024.jpg" alt=""></a><span class="t">Visiting International Student Program<span class="s">University of Wisconsin&ndash;Madison.</span></span></li>
-    <li><span class="y">2023&ndash;25</span><span class="cert nope"></span><span class="t">NSTC international conference travel grants<span class="s">National Science and Technology Council; APA 2023, ICP 2024, ASHA 2024, ICED 2025.</span></span></li>
-    <li><span class="y">2019</span><a class="cert" href="https://amy95031.github.io/honors-certifications/" target="_blank" rel="noopener"><img loading="lazy" src="https://amy95031.github.io/honors-certifications/thumbs/sign-song-champion-2019.jpg" alt=""></a><span class="t">National champion (group), national sign-language song competition</span></li>
-    <li><span class="y">2018&ndash;20</span><span class="cert nope"></span><span class="t">Yin Shu-tian Scholarship, National Tsing Hua University<span class="s">Awarded in two consecutive academic years.</span></span></li>
-    <li><span class="y">2017</span><a class="cert" href="https://amy95031.github.io/honors-certifications/" target="_blank" rel="noopener"><img loading="lazy" src="https://amy95031.github.io/honors-certifications/thumbs/kanagawa-best-oral-2017.jpg" alt=""></a><span class="t">Best Oral Presentation, International Kanagawa Science Forum<span class="s">Kanagawa, Japan.</span></span></li>
+    <li><span class="y">2026</span><a class="cert" href="https://amy95031.github.io/honors-certifications/" target="_blank" rel="noopener"><img loading="lazy" src="https://amy95031.github.io/honors-certifications/thumbs/ucla-bme-quantum-2026.jpg" alt=""></a><span class="t">Ministry of Education scholarship, UCLA summer programme<span class="tag">Scholarship</span><span class="s">Youth Overseas Dream Fund.</span></span></li>
+    <li><span class="y">2024</span><a class="cert" href="https://amy95031.github.io/honors-certifications/" target="_blank" rel="noopener"><img loading="lazy" src="https://amy95031.github.io/honors-certifications/thumbs/jhu-fellows-2024.jpg" alt=""></a><span class="t">Fellows Program in Aging, Hearing and Public Health<span class="tag">Programme</span><span class="s">Johns Hopkins Cochlear Center for Hearing and Public Health.</span></span></li>
+    <li><span class="y">2023&ndash;24</span><a class="cert" href="https://amy95031.github.io/honors-certifications/" target="_blank" rel="noopener"><img loading="lazy" src="https://amy95031.github.io/honors-certifications/thumbs/moe-scholarship-2023.jpg" alt=""></a><span class="t">Ministry of Education full scholarship, study at UW&ndash;Madison<span class="tag">Scholarship</span><span class="s">Study Abroad Programme for Future Scholars in the Humanities and Social Sciences.</span></span></li>
+    <li><span class="y">2023&ndash;24</span><a class="cert" href="https://amy95031.github.io/honors-certifications/" target="_blank" rel="noopener"><img loading="lazy" src="https://amy95031.github.io/honors-certifications/thumbs/visp-uw-madison-2024.jpg" alt=""></a><span class="t">Visiting International Student Program<span class="tag">Programme</span><span class="s">University of Wisconsin&ndash;Madison.</span></span></li>
+    <li><span class="y">2023&ndash;25</span><span class="cert nope"></span><span class="t">NSTC international conference travel grants<span class="tag">Travel grant</span><span class="s">National Science and Technology Council; APA 2023, ICP 2024, ASHA 2024, ICED 2025.</span></span></li>
+    <li><span class="y">2019</span><a class="cert" href="https://amy95031.github.io/honors-certifications/" target="_blank" rel="noopener"><img loading="lazy" src="https://amy95031.github.io/honors-certifications/thumbs/sign-song-champion-2019.jpg" alt=""></a><span class="t">National champion (group), national sign-language song competition<span class="tag">Competition</span></span></li>
+    <li><span class="y">2018&ndash;20</span><span class="cert nope"></span><span class="t">Yin Shu-tian Scholarship, National Tsing Hua University<span class="tag">Scholarship</span><span class="s">Awarded in two consecutive academic years.</span></span></li>
+    <li><span class="y">2017</span><a class="cert" href="https://amy95031.github.io/honors-certifications/" target="_blank" rel="noopener"><img loading="lazy" src="https://amy95031.github.io/honors-certifications/thumbs/kanagawa-best-oral-2017.jpg" alt=""></a><span class="t">Best Oral Presentation, International Kanagawa Science Forum<span class="tag">Award</span><span class="s">Kanagawa, Japan.</span></span></li>
   </ul>
 </div></section>
 
 <section id="beyond"><div class="wrap">
   <h2>Beyond research<span class="zh">研究以外</span></h2>
   <ul class="hon">
-    <li><span class="y">2022&ndash;23</span><span class="t">Teaching assistant, Asia University
-      <span class="s">Acquired Language and Cognitive-Communication Disorders in Adults; Introduction to Communication Disorders.</span></span></li>
-    <li><span class="y">&mdash;</span><span class="t">Languages
-      <span class="s">Mandarin (native), Taiwanese (fluent), English (IELTS 8.0), Taiwanese Sign Language (basic).</span></span></li>
+    <li><span class="y">2023&ndash;24</span><span class="t">UW Student Farm, University of Wisconsin&ndash;Madison<span class="tag">Volunteering</span><span class="s">Two hours a week on the student-run People&rsquo;s Farm, September 2023 to May 2024. A <a href="https://news.wisc.edu/a-harvest-for-all-from-the-peoples-farm/" target="_blank" rel="noopener">University of Wisconsin&ndash;Madison News photo gallery</a> covers one of the farm&rsquo;s harvests.</span></span></li>
+    <li><span class="y">2023&ndash;24</span><span class="t">Advocate for Alzheimer&rsquo;s<span class="tag">Volunteering</span><span class="s">Two hours a week at a dementia care facility near the University of Wisconsin&ndash;Madison, September 2023 to May 2024.</span></span></li>
+    <li><span class="y">2024</span><span class="t">Angel Heart Family Social Welfare Foundation<span class="tag">Volunteering</span><span class="s">A one-week programme for children with rare diseases, 11&ndash;17 July 2024: games and hands-on science activities.</span></span></li>
+    <li><span class="y"></span><span class="t">National Women&rsquo;s League of the Republic of China<span class="tag">Volunteering</span><span class="s">After-school tutor for children with hearing loss, four hours a week.</span></span></li>
+    <li><span class="y">2022&ndash;23</span><span class="t">Teaching assistant, Asia University<span class="tag">Teaching</span><span class="s">Acquired Language and Cognitive-Communication Disorders in Adults; Introduction to Communication Disorders.</span></span></li>
+    <li><span class="y"></span><span class="t">Languages<span class="s">Mandarin (native), Taiwanese (fluent), English (IELTS 8.0), Taiwanese Sign Language (basic).</span></span></li>
+  </ul>
+</div></section>
+
+<section id="press"><div class="wrap">
+  <h2>Press<span class="zh">媒體</span></h2>
+  <ul class="hon">
+    <li><span class="y">2026</span><span class="t"><a href="https://www.cna.com.tw/postwrite/chi/439347" target="_blank" rel="noopener">Asia University announcement on its elite programme with UCLA</a><span class="tag">Press release</span><span class="s">Issued by Asia University on 20 July 2026 and carried on the Central News Agency press-release platform, where organisations publish their own announcements. It names her among the MimiQular student team. In Mandarin.</span></span></li>
   </ul>
 </div></section>
 
@@ -278,17 +413,106 @@ footer{padding:34px 0 60px;color:var(--muted);font-size:12.5px}
 
 <footer><div class="wrap">Last updated December 2026. Built with no tracking.</div></footer>
 
+<dialog class="viewer" aria-label="Photo viewer"><div class="viewer-body">
+  <img alt="">
+  <p class="viewer-cap"></p>
+  <button type="button" class="viewer-x" aria-label="Close">&#10005;</button>
+  <button type="button" class="viewer-prev" aria-label="Previous">&#8592;</button>
+  <button type="button" class="viewer-next" aria-label="Next">&#8594;</button>
+</div></dialog>
+
 <script>
 (function(){
-  var k='theme', s=localStorage.getItem(k);
-  if(s) document.documentElement.setAttribute('data-theme', s);
-  else if(matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.setAttribute('data-theme','dark');
-  document.getElementById('themeBtn').onclick=function(){
-    var d=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
-    document.documentElement.setAttribute('data-theme',d); localStorage.setItem(k,d);
-  };
-})();
+"use strict";
+var d=document,root=d.documentElement;
 
+/* theme button */
+d.getElementById('themeBtn').addEventListener('click',function(){
+  var t=root.getAttribute('data-theme')==='dark'?'light':'dark';
+  root.setAttribute('data-theme',t);
+  try{localStorage.setItem('theme',t)}catch(e){}
+  var m=d.querySelector('meta[name=theme-color]');
+  if(m)m.setAttribute('content',t==='dark'?'#14140f':'#fffdfa');
+});
+
+/* carousels: native scroll + scroll-snap */
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+Array.prototype.forEach.call(d.querySelectorAll('[data-gallery]'),function(g){
+  var tr=g.querySelector('.gal-strip'),
+      n=g.querySelectorAll('.gal-item').length,
+      nn=g.querySelector('.gal-count'),
+      cur=0,tick=0,busy=0,settle;
+  if(!tr||!n)return;
+  function label(){if(nn)nn.textContent=(cur+1)+' / '+n}
+  /* keep our own index: reading scrollLeft while a smooth scroll is still
+     running gives a half-way value, so quick repeat clicks would stall */
+  function go(i){
+    cur=(i%n+n)%n;
+    busy=1;clearTimeout(settle);settle=setTimeout(function(){busy=0},900);
+    tr.scrollTo({left:cur*tr.clientWidth,behavior:reduce?'auto':'smooth'});
+    label();
+  }
+  g.querySelector('[data-prev]').addEventListener('click',function(){go(cur-1)});
+  g.querySelector('[data-next]').addEventListener('click',function(){go(cur+1)});
+  /* follow the reader when they swipe or scroll the strip themselves */
+  tr.addEventListener('scroll',function(){
+    if(tick)return;
+    tick=requestAnimationFrame(function(){
+      tick=0;if(busy)return;
+      var i=Math.max(0,Math.min(n-1,Math.round(tr.scrollLeft/tr.clientWidth)));
+      if(i!==cur){cur=i;label()}
+    });
+  },{passive:true});
+  g._go=go;
+  label();
+});
+
+/* full-size photo viewer */
+var vw=d.querySelector('dialog.viewer');
+if(vw&&typeof vw.showModal==='function'){
+  var img=vw.querySelector('img'),cap=vw.querySelector('.viewer-cap'),
+      group=[],at=0,opener=null;
+  function show(i){
+    at=(i+group.length)%group.length;
+    var a=group[at];
+    img.src=a.getAttribute('href');
+    img.alt=(a.querySelector('img')||{}).alt||'';
+    cap.textContent=(a.getAttribute('data-cap')||'')+(group.length>1?'  '+(at+1)+' / '+group.length:'');
+  }
+  d.addEventListener('click',function(e){
+    var a=e.target.closest?e.target.closest('a[data-zoom]'):null;
+    if(!a)return;
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;
+    e.preventDefault();
+    var inGal=a.closest('[data-gallery]');
+    var scope=inGal||a.closest('figure')||a.parentNode;
+    group=Array.prototype.slice.call(scope.querySelectorAll('a[data-zoom]'));
+    if(!group.length)group=[a];
+    opener=a;
+    if(group.length>1)vw.removeAttribute('data-lone');else vw.setAttribute('data-lone','');
+    show(group.indexOf(a));
+    vw.showModal();
+  });
+  vw.querySelector('.viewer-x').addEventListener('click',function(){vw.close()});
+  vw.querySelector('.viewer-prev').addEventListener('click',function(){show(at-1)});
+  vw.querySelector('.viewer-next').addEventListener('click',function(){show(at+1)});
+  vw.addEventListener('click',function(e){if(e.target===vw)vw.close()});
+  vw.addEventListener('keydown',function(e){
+    if(e.key==='ArrowLeft'){e.preventDefault();show(at-1)}
+    else if(e.key==='ArrowRight'){e.preventDefault();show(at+1)}
+  });
+  vw.addEventListener('close',function(){
+    img.removeAttribute('src');
+    /* hand the reader back to the photo they ended on. focus must not
+       scroll, or it drags the strip back and undoes the line after it */
+    var back=group[at]||opener;
+    if(back){try{back.focus({preventScroll:true})}catch(e){try{back.focus()}catch(e2){}}}
+    var g=back&&back.closest&&back.closest('[data-gallery]');
+    if(g&&g._go)g._go(at);
+    opener=null;
+  });
+}
+})();
 </script>
 </body>
 </html>
