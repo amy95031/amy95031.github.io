@@ -4,80 +4,291 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chia-Yu (Millie) Liu</title>
-<meta name="description" content="Research on hearing loss, mental health and cognitive aging, using meta-analysis and cohort studies of electronic health records.">
-<link rel="canonical" href="https://amy95031.github.io/">
-<link rel="stylesheet" href="style.css">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Chia-Yu (Millie) Liu",
-  "alternateName": [
-    "劉家瑜",
-    "Liu C-Y"
-  ],
-  "url": "https://amy95031.github.io/",
-  "sameAs": [
-    "https://github.com/amy95031",
-    "https://www.linkedin.com/in/millieliu-041858135",
-    "https://orcid.org/0000-0002-3017-9916"
-  ],
-  "alumniOf": [
-    {
-      "@type": "CollegeOrUniversity",
-      "name": "Asia University"
-    },
-    {
-      "@type": "CollegeOrUniversity",
-      "name": "National Tsing Hua University (NTHU)"
-    }
-  ],
-  "homeLocation": {
-    "@type": "Country",
-    "name": "Taiwan"
-  }
+<meta name="description" content="Chia-Yu (Millie) Liu — hearing, language and mental health research. Incoming doctoral student, Institute of Brain Science, National Yang Ming Chiao Tung University.">
+<style>
+@font-face{font-family:Franklin;src:url(type/franklin.woff2) format('woff2');font-weight:400 600;font-display:swap}
+@font-face{font-family:Newsreader;src:url(type/newsreader.woff2) format('woff2');font-weight:400 600;font-display:swap}
+:root{
+  --bg:#fffdfa; --fg:#1a1a18; --muted:#6b6963; --rule:#e4e0d8;
+  --card:#f7f4ee; --accent:#8a5a2b; --chip:#eeeae1;
+  --max:880px;
 }
-</script>
+html[data-theme="dark"]{
+  --bg:#14140f; --fg:#eceae4; --muted:#9a978e; --rule:#2e2d27;
+  --card:#1d1c17; --accent:#d7a76b; --chip:#26251f;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:62px}
+body{
+  margin:0;background:var(--bg);color:var(--fg);
+  font-family:Franklin,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;
+  font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rule);transition:border-color .15s}
+a:hover{border-bottom-color:var(--accent)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+/* nav */
+nav.top{
+  position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--rule);
+}
+nav.top .wrap{display:flex;align-items:center;gap:22px;height:54px;overflow-x:auto;scrollbar-width:none}
+nav.top .wrap::-webkit-scrollbar{display:none}
+nav.top a{font-size:13.5px;color:var(--muted);border:0;white-space:nowrap}
+nav.top a:hover{color:var(--fg)}
+#themeBtn{margin-left:auto;background:0;border:0;cursor:pointer;color:var(--muted);font:inherit;font-size:16px;padding:4px 6px;line-height:1}
+#themeBtn:hover{color:var(--fg)}
+
+/* hero */
+header.hero{padding:58px 0 42px;border-bottom:1px solid var(--rule)}
+.hero-grid{display:grid;grid-template-columns:1fr 196px;gap:40px;align-items:start}
+h1{font-family:Newsreader,Georgia,"Songti TC",serif;font-weight:600;font-size:40px;line-height:1.12;margin:0 0 14px;letter-spacing:-.015em}
+h1 .zh{font-size:21px;color:var(--muted);font-weight:400;margin-left:12px;letter-spacing:.02em}
+.bio{font-size:16.5px;max-width:60ch;margin:0 0 20px}
+.bio a{border-bottom:1px solid var(--accent);color:var(--fg)}
+.links{display:flex;flex-wrap:wrap;gap:18px;font-size:14px}
+.links a{color:var(--muted);border:0;border-bottom:1px solid transparent;padding-bottom:1px}
+.links a:hover{color:var(--fg);border-bottom-color:var(--accent)}
+.portrait{margin:0}
+.portrait img{width:100%;aspect-ratio:1/1.18;object-fit:cover;border-radius:3px;border:1px solid var(--rule);display:block}
+.portrait figcaption{font-size:11.5px;color:var(--muted);margin-top:7px;text-align:center}
+
+/* sections */
+section{padding:44px 0;border-bottom:1px solid var(--rule)}
+section:last-of-type{border-bottom:0}
+h2{font-family:Newsreader,Georgia,"Songti TC",serif;font-weight:600;font-size:25px;margin:0 0 6px;letter-spacing:-.01em}
+h2 .zh{font-size:14px;color:var(--muted);font-weight:400;margin-left:10px;letter-spacing:.03em}
+.note{color:var(--muted);font-size:13.5px;margin:0 0 24px}
+
+/* papers */
+ol.papers{list-style:none;padding:0;margin:0;counter-reset:p}
+ol.papers li{padding:16px 0 16px 34px;border-top:1px solid var(--rule);position:relative}
+ol.papers li:first-child{border-top:0}
+ol.papers li::before{counter-increment:p;content:counter(p);position:absolute;left:0;top:18px;
+  font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ptitle{font-family:Newsreader,Georgia,"Songti TC",serif;font-size:17.5px;line-height:1.35;margin:0 0 5px}
+.auth{font-size:13.5px;color:var(--muted);margin:0 0 5px}
+.auth b{color:var(--fg);font-weight:600}
+.venue{font-size:13.5px;margin:0}
+.venue em{font-style:italic}
+.doi{font-size:12.5px;color:var(--muted);border:0}
+.doi:hover{color:var(--accent)}
+.tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+  background:var(--chip);color:var(--muted);padding:2px 7px;border-radius:2px;margin-left:8px;vertical-align:1px}
+
+/* posters */
+figure.pose{margin:0 0 26px}
+figure.pose img{width:100%;max-width:520px;border:1px solid var(--rule);border-radius:2px;display:block}
+figure.pose figcaption{font-size:12px;color:var(--muted);margin-top:7px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:22px}
+figure.p{margin:0}
+figure.p img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;border:1px solid var(--rule);
+  border-radius:2px;background:var(--card);display:block;transition:opacity .15s}
+figure.p a{border:0;display:block}
+figure.p a:hover img{opacity:.82}
+figcaption{font-size:12.5px;line-height:1.45;margin-top:9px}
+figcaption .m{color:var(--muted);display:block;margin-top:3px;font-size:11.5px}
+
+/* timeline */
+.tl{display:grid;grid-template-columns:132px 1fr;gap:0 26px}
+.tl .yr{font-size:12.5px;color:var(--muted);padding:16px 0 0;font-variant-numeric:tabular-nums;line-height:1.45}
+.tl .lg{display:block;height:22px;width:auto;max-width:126px;object-fit:contain;object-position:left;margin:0 0 9px;opacity:.9}
+@media(max-width:700px){.tl .lg{margin-bottom:6px}}
+.tl .it{padding:16px 0;border-top:1px solid var(--rule)}
+.tl .yr{border-top:1px solid var(--rule)}
+.tl .yr:first-of-type,.tl .it:first-of-type{border-top:0}
+.role{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);margin:0 0 3px}
+.org{font-family:Newsreader,Georgia,"Songti TC",serif;font-size:17px;margin:0 0 4px}
+.desc{font-size:14px;color:var(--muted);margin:0;max-width:62ch}
+
+.shots{display:flex;gap:8px;margin:12px 0 0;flex-wrap:wrap}
+.shots img{height:112px;width:auto;max-width:190px;object-fit:cover;border:1px solid var(--rule);border-radius:2px;display:block}
+@media(max-width:700px){.shots img{height:84px}}
+
+/* honors */
+ul.hon .cert{flex:0 0 56px}
+ul.hon .cert img{width:56px;height:40px;object-fit:cover;border:1px solid var(--rule);border-radius:2px;display:block}
+ul.hon a.cert{border:0}
+ul.hon .nope{display:block;width:56px}
+
+ul.hon{list-style:none;padding:0;margin:0}
+ul.hon li{display:flex;gap:16px;padding:13px 0;border-top:1px solid var(--rule);align-items:baseline}
+ul.hon li:first-child{border-top:0}
+ul.hon .y{font-size:12.5px;color:var(--muted);min-width:72px;font-variant-numeric:tabular-nums}
+ul.hon .t{font-size:15px}
+ul.hon .s{color:var(--muted);font-size:13.5px;display:block}
+
+footer{padding:34px 0 60px;color:var(--muted);font-size:12.5px}
+@media(max-width:700px){
+  .hero-grid{grid-template-columns:1fr}
+  .portrait{max-width:170px}
+  h1{font-size:32px}
+  .tl{grid-template-columns:1fr;gap:0}
+  .tl .yr{border-top:1px solid var(--rule);padding:14px 0 0}
+  .tl .it{border-top:0;padding:4px 0 16px}
+}
+</style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="site">
-<a class="name" href="index.html">Chia-Yu (Millie) Liu</a>
-<nav aria-label="Main">
-<a href="index.html" aria-current="page">Home</a>
-<a href="research.html">Research</a>
-<a href="publications.html">Publications</a>
-<a href="cv.html">CV</a>
-</nav>
-</header>
-<main id="main">
-<h1>Chia-Yu (Millie) Liu</h1>
-<p>I&#x27;m a Mandarin &amp; English bilingual researcher who is also &quot;multilingual&quot; in research methods. I study how hearing loss relates to mental health and cognitive aging. I finished my M.S. in the Department of Audiology and Speech-Language Pathology at Asia University in January 2026, and I now work with the Department of Psychiatry at Chi Mei Medical Center. I work in three research languages.</p>
-<ul class="langs">
-<li><span class="lab">Clinical insight and psychology.</span> I trained in educational psychology at National Tsing Hua University and then in speech-language pathology. This taught me to see each patient as a whole person, not just a test score. My undergraduate thesis was on gelotophobia, the fear of being laughed at. Four years later I was co-first author of a meta-analysis of laughter therapy for depression and anxiety, in Journal of Psychiatric Research.</li>
-<li><span class="lab">Neuroscience tools.</span> As a research assistant I assisted with EEG and fMRI studies of humor and emotion, and tested participants in EEG and eye-tracking studies of aphasia.</li>
-<li><span class="lab">Large-scale data analysis.</span> I work on dose-response meta-analyses and TriNetX cohort studies, using R and Stata. My other 2026 papers look at cochlear implants, sleep medicines and falls in dementia, vitamin D for depression, and diabetes and weight-loss drugs in psychiatric patients.</li>
-</ul>
-<p id="contact">Email <a href="mailto:mipix66@gmail.com">mipix66@gmail.com</a> &middot; <a href="https://github.com/amy95031">GitHub</a> &middot; <a href="https://www.linkedin.com/in/millieliu-041858135">LinkedIn</a> &middot; <a href="https://orcid.org/0000-0002-3017-9916">ORCID</a></p>
-<h2>Research</h2>
-<ul>
-<li><a href="research.html#hearing">Hearing loss and mental health</a></li>
-<li><a href="research.html#ehr">Medication outcomes in electronic health records</a></li>
-<li><a href="research.html#meta">Meta-analysis of interventions</a></li>
-<li><a href="research.html#dhh">Theory of mind and language in deaf and hard of hearing children</a></li>
-</ul>
-<h2>Recent papers</h2>
-<ol class="pubs">
-<li class="cite"><strong>Liu C-Y</strong>*, Liu T-H*, Huang C-W, Lai C-C, Lin C-H, Su K-P. Effects of laughter therapy on depression and anxiety: a dose-response meta-analysis with trial sequential analysis. <i>Journal of Psychiatric Research</i>. 2026;199:50-61. <a href="https://doi.org/10.1016/j.jpsychires.2026.04.006">doi:10.1016/j.jpsychires.2026.04.006</a>. *Equal contribution.</li>
-<li class="cite">Liu T-H, Chu C-C, <strong>Liu C-Y</strong>, Wu J-Y, Tsai Y-W, Chang H-A, Lai C-C. Risk of falls and delirium associated with dual orexin receptor antagonists versus benzodiazepines and Z-drugs in older adults with dementia. <i>Translational Psychiatry</i>. 2026. <a href="https://doi.org/10.1038/s41398-026-04394-8">doi:10.1038/s41398-026-04394-8</a>.</li>
-<li class="cite">Kuo K-W, Liu T-H, <strong>Liu C-Y</strong>, Liu C-J. Effects of cochlear implants on depression, anxiety, and insomnia in adults with bilateral sensorineural hearing loss: a three-year retrospective cohort study of 8964 cochlear implant users. <i>Cochlear Implants International</i>. 2026;27(1):2-10. <a href="https://doi.org/10.1080/14670100.2025.2602323">doi:10.1080/14670100.2025.2602323</a>.</li>
-</ol>
-<p><a href="publications.html">All publications and presentations</a></p>
-<h2 id="working">Working together</h2>
-<p>I help clinicians, researchers and graduate students with the statistics of meta-analyses and cohort studies, part-time. I do not write theses or coursework, and I work with de-identified data only. Email me with a short description of the project.</p>
+
+<nav class="top"><div class="wrap">
+  <a href="#papers">Papers</a>
+  <a href="#presentations">Posters &amp; talks</a>
+  <a href="#experience">Education &amp; experience</a>
+  <a href="#honors">Honors</a>
+  <a href="#beyond">Beyond research</a>
+  <button id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+</div></nav>
+
+<header class="hero"><div class="wrap hero-grid">
+  <div>
+    <h1>Chia-Yu (Millie) Liu<span class="zh">劉家瑜</span></h1>
+    <p class="bio">I work on hearing, language and mental health. My research uses
+      <a href="#papers">meta-analysis</a> and large health datasets, and I have worked on behavioural and
+      EEG studies of language and cognition. I completed an M.S. in Audiology and Speech-Language Pathology at
+      <a href="https://www.asia.edu.tw/" target="_blank" rel="noopener">Asia University</a> in January 2026,
+      and I begin doctoral study at the
+      <a href="https://ibs.nycu.edu.tw/" target="_blank" rel="noopener">Institute of Brain Science</a>,
+      National Yang Ming Chiao Tung University, in September 2027. Before that I read Educational Psychology
+      and Counseling at <a href="https://www.nthu.edu.tw/" target="_blank" rel="noopener">National Tsing Hua University</a>
+      and spent a year at the <a href="https://csd.wisc.edu/" target="_blank" rel="noopener">University of Wisconsin&ndash;Madison</a>
+      on a Ministry of Education scholarship.</p>
+    <nav class="links">
+      <a href="https://orcid.org/0000-0002-3017-9916" target="_blank" rel="noopener">ORCID</a>
+      <a href="https://linkedin.com/in/millieliu-041858135" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/amy95031" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://amy95031.github.io/conference-posters/" target="_blank" rel="noopener">Poster gallery</a>
+      <a href="https://amy95031.github.io/honors-certifications/" target="_blank" rel="noopener">Certificates</a>
+    </nav>
+  </div>
+  <figure class="portrait"><img src="img/hero-presenting.jpg" alt="Chia-Yu (Millie) Liu presenting during the UCLA programme, 2026"><figcaption>UCLA programme, 2026</figcaption></figure>
+</div></header>
+
+<main>
+
+<section id="papers"><div class="wrap">
+  <h2>Papers<span class="zh">期刊論文</span></h2>
+  <p class="note">Author order as published. Full record on <a href="https://orcid.org/0000-0002-3017-9916" target="_blank" rel="noopener">ORCID</a>.</p>
+  <ol class="papers">
+    <li>
+      <p class="ptitle">Effects of laughter therapy on depression and anxiety: a dose-response meta-analysis with trial sequential analysis</p>
+      <p class="auth"><b>Liu C-Y</b>*, Liu T-H*, Huang C-W, Lai C-C, Lin C-H, Su K-P<span class="tag">Co-first author</span></p>
+      <p class="venue"><em>Journal of Psychiatric Research</em> 2026;199:50&ndash;61. <a class="doi" href="https://doi.org/10.1016/j.jpsychires.2026.04.006" target="_blank" rel="noopener">doi:10.1016/j.jpsychires.2026.04.006</a></p>
+    </li>
+    <li>
+      <p class="ptitle">Risk of falls and delirium associated with dual orexin receptor antagonists versus benzodiazepines and Z-drugs in older adults with dementia</p>
+      <p class="auth">Liu T-H, Chu C-C, <b>Liu C-Y</b>, Wu J-Y, Tsai Y-W, Chang H-A, Lai C-C</p>
+      <p class="venue"><em>Translational Psychiatry</em> 2026, in press. <a class="doi" href="https://doi.org/10.1038/s41398-026-04394-8" target="_blank" rel="noopener">doi:10.1038/s41398-026-04394-8</a></p>
+    </li>
+    <li>
+      <p class="ptitle">Effectiveness of GLP-1RA vs metformin for diabetes prevention in antipsychotic-treated patients</p>
+      <p class="auth">Liu T-H, Lee C-H, <b>Liu C-Y</b>, Wu J-Y, Tsai Y-W, Kao P-H, Lai C-C</p>
+      <p class="venue"><em>European Neuropsychopharmacology</em> 2026;110:112853. <a class="doi" href="https://doi.org/10.1016/j.euroneuro.2026.112853" target="_blank" rel="noopener">doi:10.1016/j.euroneuro.2026.112853</a></p>
+    </li>
+    <li>
+      <p class="ptitle">Efficacy of vitamin D supplementation in patients diagnosed with depression: a dose&ndash;response meta-analysis of randomized controlled trials</p>
+      <p class="auth">Liu H-H, Liu T-H, <b>Liu C-Y</b>, Wu J-Y, Lin C-H, Lai C-C</p>
+      <p class="venue"><em>Frontiers in Nutrition</em> 2026;13:1772451. <a class="doi" href="https://doi.org/10.3389/fnut.2026.1772451" target="_blank" rel="noopener">doi:10.3389/fnut.2026.1772451</a></p>
+    </li>
+    <li>
+      <p class="ptitle">Effects of cochlear implants on depression, anxiety, and insomnia in adults with bilateral sensorineural hearing loss: a three-year retrospective cohort study of 8964 cochlear implant users</p>
+      <p class="auth">Kuo K-W, Liu T-H, <b>Liu C-Y</b>, Liu C-J</p>
+      <p class="venue"><em>Cochlear Implants International</em> 2026;27(1):2&ndash;10. <a class="doi" href="https://doi.org/10.1080/14670100.2025.2602323" target="_blank" rel="noopener">doi:10.1080/14670100.2025.2602323</a></p>
+    </li>
+  </ol>
+  <h2 style="font-size:19px;margin:34px 0 6px">Book chapter<span class="zh">專書章節</span></h2>
+  <ol class="papers">
+    <li>
+      <p class="ptitle">&ldquo;How much milk tea is in the tea bucket?&rdquo; Case study of a Taiwanese deaf teacher teaching primary arithmetic word problems</p>
+      <p class="auth">Chen C-Y, Liu H-T, <b>Liu C-Y</b>, Andrews JF<span class="tag">In production</span></p>
+      <p class="venue">In: <em>Deaf Languaging and Translanguaging Across Asia</em>. Gallaudet University Press, expected Spring 2027.</p>
+    </li>
+  </ol>
+</div></section>
+
+<section id="presentations"><div class="wrap">
+  <h2>Posters &amp; talks<span class="zh">海報與口頭報告</span></h2>
+  <p class="note">Posters and an oral presentation at international meetings since 2023.
+    Full-size files in the <a href="https://amy95031.github.io/conference-posters/" target="_blank" rel="noopener">poster gallery</a>.</p>
+  <figure class="pose"><img src="img/apa2023-poster-session.jpg" alt="Chia-Yu (Millie) Liu presenting a poster at the APA Convention, Washington, DC, 2023"><figcaption>APA 2023 &middot; Washington, DC.</figcaption></figure>
+  <div class="grid">
+    <figure class="p"><a href="https://amy95031.github.io/conference-posters/" target="_blank" rel="noopener"><img loading="lazy" src="https://amy95031.github.io/conference-posters/thumbs/wcap2026-dora-dementia.jpg" alt="Risk of falls and delirium with dual orexin receptor antagonists versus benzodiazepines in older adults with dementia"></a><figcaption>Risk of falls and delirium with dual orexin receptor antagonists versus benzodiazepines in older adults with dementia<span class="m">WCAP 2026 &middot; Sapporo, Japan</span></figcaption></figure>
+    <figure class="p"><a href="https://amy95031.github.io/conference-posters/" target="_blank" rel="noopener"><img loading="lazy" src="https://amy95031.github.io/conference-posters/thumbs/wcap2026-laughter-therapy.jpg" alt="Effects of laughter therapy on depression and anxiety: dose-response meta-analysis with trial sequential analysis"></a><figcaption>Effects of laughter therapy on depression and anxiety: dose-response meta-analysis with trial sequential analysis<span class="m">WCAP 2026 &middot; Sapporo, Japan</span></figcaption></figure>
+    <figure class="p"><a href="https://amy95031.github.io/conference-posters/" target="_blank" rel="noopener"><img loading="lazy" src="https://amy95031.github.io/conference-posters/thumbs/wcap2026-advanced-tom.jpg" alt="Reducing linguistic bias in advanced theory-of-mind assessment: a Mandarin video-based assessment for adolescents"></a><figcaption>Reducing linguistic bias in advanced theory-of-mind assessment: a Mandarin video-based assessment for adolescents<span class="m">WCAP 2026 &middot; Sapporo, Japan</span></figcaption></figure>
+    <figure class="p"><a href="https://amy95031.github.io/conference-posters/" target="_blank" rel="noopener"><img loading="lazy" src="https://amy95031.github.io/conference-posters/thumbs/iced2025-oral-tom.jpg" alt="A longitudinal study on theory of mind development in children with hearing loss and children with typical hearing"></a><figcaption>A longitudinal study on theory of mind development in children with hearing loss and children with typical hearing<span class="m">ICED 2025 &middot; Rome &middot; Oral presentation</span></figcaption></figure>
+    <figure class="p"><a href="https://amy95031.github.io/conference-posters/" target="_blank" rel="noopener"><img loading="lazy" src="https://amy95031.github.io/conference-posters/thumbs/iced2025-unilateral-hearing-loss.jpg" alt="Unseen struggles: the hidden mental health toll of unilateral hearing loss"></a><figcaption>Unseen struggles: the hidden mental health toll of unilateral hearing loss<span class="m">ICED 2025 &middot; Rome &middot; Poster</span></figcaption></figure>
+    <figure class="p"><a href="https://amy95031.github.io/conference-posters/" target="_blank" rel="noopener"><img loading="lazy" src="https://amy95031.github.io/conference-posters/thumbs/iced2025-easy-to-read-ai.jpg" alt="Easy-to-read text with illustrations: generative AI innovations for deaf and hearing individuals"></a><figcaption>Easy-to-read text with illustrations: generative AI innovations for deaf and hearing individuals<span class="m">ICED 2025 &middot; Rome &middot; Poster</span></figcaption></figure>
+    <figure class="p"><a href="https://amy95031.github.io/conference-posters/" target="_blank" rel="noopener"><img loading="lazy" src="https://amy95031.github.io/conference-posters/thumbs/asha2024-phonological-meta-analysis.jpg" alt="Meta-analysis of phonological-based training effects on school-aged children with reading difficulties"></a><figcaption>Meta-analysis of phonological-based training effects on school-aged children with reading difficulties<span class="m">ASHA Convention 2024 &middot; Seattle &middot; Poster</span></figcaption></figure>
+    <figure class="p"><a href="https://amy95031.github.io/conference-posters/" target="_blank" rel="noopener"><img loading="lazy" src="https://amy95031.github.io/conference-posters/thumbs/icp2024-tom-hearing-loss.jpg" alt="Do children with hearing loss still lag behind their hearing peers in theory of mind development? A three-year longitudinal study"></a><figcaption>Do children with hearing loss still lag behind their hearing peers in theory of mind development? A three-year longitudinal study<span class="m">ICP 2024 &middot; Prague &middot; Poster</span></figcaption></figure>
+    <figure class="p"><a href="https://amy95031.github.io/conference-posters/" target="_blank" rel="noopener"><img loading="lazy" src="https://amy95031.github.io/conference-posters/thumbs/apa2023-tom-sequence-taiwan.jpg" alt="Cultural-specific or cross-cultural? The sequence of theory-of-mind in Taiwanese children"></a><figcaption>Cultural-specific or cross-cultural? The sequence of theory-of-mind in Taiwanese children<span class="m">APA 2023 &middot; Washington, DC &middot; Poster</span></figcaption></figure>
+  </div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+  <h2>Education &amp; experience<span class="zh">學歷與經歷</span></h2>
+  <div class="tl">
+    <div class="yr"><img class="lg" src="img/logo/nycu.png" alt="National Yang Ming Chiao Tung University"> Sep 2027 &ndash;</div>
+    <div class="it"><p class="role">Doctoral study</p><p class="org">Institute of Brain Science, National Yang Ming Chiao Tung University</p><p class="desc">Admitted to the audiology and speech-language group; entering September 2027.</p></div>
+    <div class="yr"><img class="lg" src="img/logo/ucla.png" alt="UCLA"> Jul &ndash; Sep 2026</div>
+    <div class="it"><p class="role">Programme</p><p class="org">Biomedical Engineering &times; Quantum Science Elite Program, UCLA</p><p class="desc">Ministry of Education Youth Overseas Dream scholarship. Mentor: Dean Hung-Rong Yen.</p>
+    <div class="shots"><img loading="lazy" src="img/ucla-banner.jpg" alt="UCLA Elite Program banner"><img loading="lazy" src="img/ucla-group.jpg" alt="Programme participants at UCLA"><img loading="lazy" src="img/ucla-certificate.jpg" alt="Receiving the certificate of completion"></div></div>
+    <div class="yr"><img class="lg" src="img/logo/asia.png" alt="Asia University"> Aug 2022 &ndash; Jan 2026</div>
+    <div class="it"><p class="role">M.S.</p><p class="org">Audiology and Speech-Language Pathology, Asia University</p><p class="desc">Thesis: meta-analyses of phonological-based and auditory-based training effects on school-aged children with reading difficulties. Advisor Dr. Yu-Hsien Wang, co-advisor Dr. Sheng-Hwa Chen. Degree conferred January 2026.</p></div>
+    <div class="yr"><img class="lg" src="img/logo/ntnu.png" alt="National Taiwan Normal University"> Feb &ndash; May 2024</div>
+    <div class="it"><p class="role">Research assistant</p><p class="org">Special Education Center, National Taiwan Normal University</p><p class="desc">Translation and localisation of <em>Mind Reader</em> theory-of-mind teaching materials; data management and analysis for a longitudinal study of theory-of-mind development in children with hearing loss.</p></div>
+    <div class="yr"><img class="lg" src="img/logo/wisc.png" alt="University of Wisconsin&ndash;Madison"> Sep 2023 &ndash; May 2024</div>
+    <div class="it"><p class="role">Visiting student</p><p class="org">Communication Sciences and Disorders, University of Wisconsin&ndash;Madison</p><p class="desc">Visiting International Student Program; 18 graduate credits, Ministry of Education full scholarship. Attended the Cognitive-Communication in Aging and Neurogenic Disorders Laboratory as a special student.</p></div>
+    <div class="yr"><img class="lg" src="img/logo/asia.png" alt="Asia University"> Oct 2022 &ndash; May 2023</div>
+    <div class="it"><p class="role">Research assistant</p><p class="org">Aphasia research, Audiology and Speech-Language Pathology, Asia University</p><p class="desc">EEG, eye-tracking and behavioural studies in adults with aphasia; participant testing, data collection, statistical analysis in R and SPSS; contributed to manuscript preparation.</p></div>
+    <div class="yr"><img class="lg" src="img/logo/nthu.png" alt="National Tsing Hua University"> Sep 2019 &ndash; Sep 2021</div>
+    <div class="it"><p class="role">Research assistant</p><p class="org">CHAN Lab, Institute of Learning Sciences and Technologies, NTHU</p><p class="desc">Behavioural studies; assisted with EEG and fMRI studies of humour processing, emotion regulation and theory of mind. Participant recruitment and testing, data coding, preliminary analysis.</p></div>
+    <div class="yr"><img class="lg" src="img/logo/nthu.png" alt="National Tsing Hua University"> Sep 2018 &ndash; Jun 2022</div>
+    <div class="it"><p class="role">B.Ed.</p><p class="org">Educational Psychology and Counseling, National Tsing Hua University</p><p class="desc">Thesis: the theory of mind, emotion evaluation, social reference, and humor styles of gelotophobes. Supervisor Prof. Yu-Chen Chan.</p></div>
+  </div>
+</div></section>
+
+<section id="honors"><div class="wrap">
+  <h2>Honors, scholarships &amp; grants<span class="zh">獎項與獎助</span></h2>
+  <p class="note">Certificates in the <a href="https://amy95031.github.io/honors-certifications/" target="_blank" rel="noopener">certificate gallery</a>.</p>
+  <ul class="hon">
+    <li><span class="y">2026</span><a class="cert" href="https://amy95031.github.io/honors-certifications/" target="_blank" rel="noopener"><img loading="lazy" src="https://amy95031.github.io/honors-certifications/thumbs/ucla-bme-quantum-2026.jpg" alt=""></a><span class="t">Ministry of Education scholarship, UCLA summer programme<span class="s">Youth Overseas Dream Fund.</span></span></li>
+    <li><span class="y">2024</span><a class="cert" href="https://amy95031.github.io/honors-certifications/" target="_blank" rel="noopener"><img loading="lazy" src="https://amy95031.github.io/honors-certifications/thumbs/jhu-fellows-2024.jpg" alt=""></a><span class="t">Fellows Program in Aging, Hearing and Public Health<span class="s">Johns Hopkins Cochlear Center for Hearing and Public Health.</span></span></li>
+    <li><span class="y">2023&ndash;24</span><a class="cert" href="https://amy95031.github.io/honors-certifications/" target="_blank" rel="noopener"><img loading="lazy" src="https://amy95031.github.io/honors-certifications/thumbs/moe-scholarship-2023.jpg" alt=""></a><span class="t">Ministry of Education full scholarship, study at UW&ndash;Madison<span class="s">Study Abroad Programme for Future Scholars in the Humanities and Social Sciences.</span></span></li>
+    <li><span class="y">2023&ndash;24</span><a class="cert" href="https://amy95031.github.io/honors-certifications/" target="_blank" rel="noopener"><img loading="lazy" src="https://amy95031.github.io/honors-certifications/thumbs/visp-uw-madison-2024.jpg" alt=""></a><span class="t">Visiting International Student Program<span class="s">University of Wisconsin&ndash;Madison.</span></span></li>
+    <li><span class="y">2023&ndash;25</span><span class="cert nope"></span><span class="t">NSTC international conference travel grants<span class="s">National Science and Technology Council; APA 2023, ICP 2024, ASHA 2024, ICED 2025.</span></span></li>
+    <li><span class="y">2019</span><a class="cert" href="https://amy95031.github.io/honors-certifications/" target="_blank" rel="noopener"><img loading="lazy" src="https://amy95031.github.io/honors-certifications/thumbs/sign-song-champion-2019.jpg" alt=""></a><span class="t">National champion (group), national sign-language song competition<span class="s">Taichung, Taiwan.</span></span></li>
+    <li><span class="y">2018&ndash;20</span><span class="cert nope"></span><span class="t">Yin Shu-tian Scholarship, National Tsing Hua University<span class="s">Awarded in two consecutive academic years.</span></span></li>
+    <li><span class="y">2017</span><a class="cert" href="https://amy95031.github.io/honors-certifications/" target="_blank" rel="noopener"><img loading="lazy" src="https://amy95031.github.io/honors-certifications/thumbs/kanagawa-best-oral-2017.jpg" alt=""></a><span class="t">Best Oral Presentation, International Kanagawa Science Forum<span class="s">Kanagawa, Japan.</span></span></li>
+  </ul>
+</div></section>
+
+<section id="beyond"><div class="wrap">
+  <h2>Beyond research<span class="zh">研究以外</span></h2>
+  <ul class="hon">
+    <li><span class="y">2022&ndash;23</span><span class="t">Teaching assistant, Asia University
+      <span class="s">Acquired Language and Cognitive-Communication Disorders in Adults; Introduction to Communication Disorders.</span></span></li>
+    <li><span class="y">&mdash;</span><span class="t">Languages
+      <span class="s">Mandarin (native), Taiwanese (fluent), English (IELTS 8.0), Taiwanese Sign Language (basic).</span></span></li>
+  </ul>
+</div></section>
+
 </main>
-<footer>
-<p>Last updated 11 November 2026.</p>
-</footer>
+
+<footer><div class="wrap">Last updated December 2026. Built with no tracking.</div></footer>
+
+<script>
+(function(){
+  var k='theme', s=localStorage.getItem(k);
+  if(s) document.documentElement.setAttribute('data-theme', s);
+  else if(matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.setAttribute('data-theme','dark');
+  document.getElementById('themeBtn').onclick=function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',d); localStorage.setItem(k,d);
+  };
+})();
+
+</script>
 </body>
 </html>
