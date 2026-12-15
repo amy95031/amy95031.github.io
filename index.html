@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chia-Yu (Millie) Liu</title>
-<meta name="description" content="Chia-Yu (Millie) Liu — hearing, language and mental health research. Incoming doctoral student, Institute of Brain Science, National Yang Ming Chiao Tung University.">
+<meta name="description" content="Chia-Yu (Millie) Liu — hearing, language and mental health research.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://amy95031.github.io/">
 <meta property="og:title" content="Chia-Yu (Millie) Liu">
-<meta property="og:description" content="Chia-Yu (Millie) Liu — hearing, language and mental health research. Incoming doctoral student, Institute of Brain Science, National Yang Ming Chiao Tung University.">
+<meta property="og:description" content="Chia-Yu (Millie) Liu — hearing, language and mental health research.">
 <meta property="og:image" content="https://amy95031.github.io/img/og-card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -146,7 +146,11 @@ figcaption .m{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
 .o{width:var(--ow);z-index:1}
 .o1{--ow:clamp(64px,9vw,130px);left:8%;top:6%}.o2{--ow:clamp(70px,10vw,150px);right:8%;top:2%}
 .o3{--ow:clamp(56px,7vw,100px);left:18%;top:52%}.o4{--ow:clamp(60px,8vw,120px);right:17%;top:48%}
-.o5{--ow:clamp(40px,5vw,72px);left:34%;top:66%}
+.o5{--ow:clamp(52px,6vw,92px);left:30%;top:62%}
+.hot{display:block;text-decoration:none}
+.cap{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:6px;white-space:nowrap;
+  font-size:13px;font-weight:500;line-height:1.3;color:var(--blue);padding:3px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--rule);transition:border-color .15s ease}
+.hot:hover .cap,.hot:focus-visible .cap{border-color:var(--blue)}
 .float{animation:float var(--t,7s) ease-in-out var(--delay,0s) infinite alternate}
 @keyframes float{from{transform:translateY(-8px) rotate(calc(var(--r,4deg)*-1))}to{transform:translateY(8px) rotate(var(--r,4deg))}}
 .pop{transition:transform .25s var(--ease)}
@@ -166,7 +170,7 @@ figcaption .m{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
 @keyframes fly{0%{transform:translate(0,30px) rotate(8deg)}50%{transform:translate(65vw,-50px) rotate(-6deg)}100%{transform:translate(125vw,6px) rotate(6deg)}}
 .rise{opacity:0;transform:translateY(22px);animation:rise .9s var(--ease) .25s forwards}
 @keyframes rise{to{opacity:1;transform:none}}
-@media(max-width:700px){.intro h1{padding-top:clamp(36px,9svh,80px)}.o5{display:none}.o1{left:5%;top:12%}.o2{right:5%;top:8%}.o3{left:6%;top:56%}.o4{right:6%;top:54%}}
+@media(max-width:700px){.intro h1{padding-top:clamp(36px,9svh,80px)}.o5{left:34%;top:72%}.o1{left:5%;top:12%}.o2{right:5%;top:8%}.o3{left:6%;top:56%}.o4{right:6%;top:54%}}
 
 .vig{float:right;width:112px;height:auto;margin:-6px 0 8px 16px;transition:transform .25s var(--ease)}
 @media (hover:hover) and (pointer:fine){.vig:hover{transform:rotate(-4deg) scale(1.06)}}
@@ -178,11 +182,9 @@ h2+.stage{margin-top:36px}
 .stage:last-of-type{padding-bottom:0}
 .stage::before{content:"";position:absolute;left:calc(var(--rail) + var(--gut)/2 - 1px);top:14px;bottom:-12px;
   border-left:2px solid var(--line)}
-.stage:first-of-type::before{border-left-style:dashed}
 .stage:last-of-type::before{display:none}
 .stage::after{content:"";position:absolute;left:calc(var(--rail) + var(--gut)/2 - 6px);top:6px;
   width:12px;height:12px;border-radius:50%;background:var(--blue)}
-.stage:first-of-type::after{background:var(--mark);border:2px solid var(--blue)}
 .yr{text-wrap:balance;font-size:14.5px;line-height:1.5;text-align:right;color:var(--muted);
   font-variant-numeric:lining-nums tabular-nums}
 a.cr{display:flex;align-items:flex-start;justify-content:center;align-self:start;width:var(--crest);
@@ -318,12 +320,12 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('cont
   <svg class="cloud" aria-hidden="true" style="top:22%;width:130px;--t:60s;--dl:-10s" viewBox="0 0 130 60"><path d="M22 52a16 16 0 0 1 2-32 24 24 0 0 1 46-6 20 20 0 0 1 30 14 14 14 0 0 1 6 24z"/></svg>
   <svg class="cloud" aria-hidden="true" style="top:48%;width:90px;--t:80s;--dl:-45s" viewBox="0 0 130 60"><path d="M22 52a16 16 0 0 1 2-32 24 24 0 0 1 46-6 20 20 0 0 1 30 14 14 14 0 0 1 6 24z"/></svg>
   <svg class="cloud" aria-hidden="true" style="top:14%;width:70px;--t:100s;--dl:-70s" viewBox="0 0 130 60"><path d="M22 52a16 16 0 0 1 2-32 24 24 0 0 1 46-6 20 20 0 0 1 30 14 14 14 0 0 1 6 24z"/></svg>
-  <div class="zone" aria-hidden="true">
+  <div class="zone">
       <div class="layer o o1" style="--d:-26"><div class="float pop" style="--t:6s;--delay:0s;--r:4deg"><img src="img/hero/headphones.webp" alt="" width="260" height="220"></div></div>
       <div class="layer o o2" style="--d:30"><div class="float pop" style="--t:7.5s;--delay:-2s;--r:4deg"><img src="img/hero/bubble.webp" alt="" width="260" height="220"></div></div>
       <div class="layer o o3" style="--d:-40"><div class="float pop" style="--t:8s;--delay:-4s;--r:8deg"><img src="img/hero/book.webp" alt="" width="260" height="220"></div></div>
       <div class="layer o o4" style="--d:44"><div class="float pop" style="--t:6.5s;--delay:-1s;--r:4deg"><img src="img/hero/brain.webp" alt="" width="260" height="220"></div></div>
-      <div class="layer o o5" style="--d:20"><div class="float pop" style="--t:9s;--delay:-3s;--r:10deg"><img src="img/hero/capsule.webp" alt="" width="260" height="220"></div></div>
+      <div class="layer o o5" style="--d:20"><a class="hot" href="glp1.html" aria-label="GLP-1 and tirzepatide research"><div class="float pop" style="--t:9s;--delay:-3s;--r:10deg"><img src="img/hero/capsule.webp" alt="" width="260" height="220"></div><span class="cap">GLP-1 &amp; tirzepatide</span></a></div>
       <img class="plane" src="img/hero/plane.webp" alt="" width="260" height="210">
       <div class="layer orb" style="--d:-8"><div class="globe-in"><div class="spin"><img src="img/hero/globe.webp" alt="" width="900" height="901"></div></div>
         <div class="walker"><div class="walker-bob"><img src="img/hero/walker.webp" alt="" width="420" height="1097"></div></div></div>
@@ -335,10 +337,7 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('cont
     <p class="bio">I work on hearing, language and mental health. My research uses
       <a href="#papers">meta-analysis</a> and large health datasets, and I have worked on behavioural and
       EEG studies of language and cognition. I completed a Master of Science in the Department of Audiology and Speech-Language Pathology at
-      <a href="https://www.asia.edu.tw/" target="_blank" rel="noopener"><span class="join"><img class="imark" src="img/logo/asia.png" width="48" height="48" alt="">Asia</span> University</a> in January 2026,
-      and I begin doctoral study at the
-      <a href="https://ibs.nycu.edu.tw/" target="_blank" rel="noopener"><span class="join"><img class="imark" src="img/logo/nycu.png" width="48" height="48" alt="">Institute</span> of Brain Science</a>,
-      National Yang Ming Chiao Tung University, in September 2027. Before that I read Educational Psychology
+      <a href="https://www.asia.edu.tw/" target="_blank" rel="noopener"><span class="join"><img class="imark" src="img/logo/asia.png" width="48" height="48" alt="">Asia</span> University</a> in January 2026. Before that I read Educational Psychology
       and Counseling at <a href="https://www.nthu.edu.tw/" target="_blank" rel="noopener"><span class="join"><img class="imark" src="img/logo/nthu.png" width="48" height="48" alt="">National</span> Tsing Hua University</a>
       and spent a year at the <a href="https://csd.wisc.edu/" target="_blank" rel="noopener"><span class="join"><img class="imark" src="img/logo/wisc.png" width="48" height="48" alt="">University</span> of Wisconsin&ndash;Madison</a>
       on a Ministry of Education scholarship.</p>
@@ -423,12 +422,6 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('cont
 
 <section id="experience"><div class="wrap">
   <h2>Education &amp; experience<span class="zh">學歷與經歷</span></h2>
-
-  <article class="stage">
-    <div class="yr">Sep 2027 &ndash;</div>
-    <a class="cr" href="https://www.nycu.edu.tw/" target="_blank" rel="noopener" aria-label="National Yang Ming Chiao Tung University"><img src="img/logo/nycu.png" alt=""></a>
-    <div class="it"><p class="role">Doctoral study</p><p class="org">Institute of Brain Science, National Yang Ming Chiao Tung University</p><p class="desc">Admitted to the audiology and speech-language group; entering September 2027.</p></div>
-  </article>
 
   <article class="stage">
     <div class="yr">Jul &ndash; Sep 2026</div>
@@ -528,7 +521,7 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('cont
 
 </main>
 
-<footer><div class="wrap">Last updated December 2026. Built with no tracking.</div></footer>
+<footer><div class="wrap">Last updated December 2026.</div></footer>
 
 <dialog class="viewer" aria-label="Photo viewer"><div class="viewer-body">
   <img alt="">
