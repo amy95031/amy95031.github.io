@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chia-Yu (Millie) Liu</title>
 <meta name="description" content="Chia-Yu (Millie) Liu — hearing, language and mental health research. Incoming doctoral student, Institute of Brain Science, National Yang Ming Chiao Tung University.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://amy95031.github.io/">
+<meta property="og:title" content="Chia-Yu (Millie) Liu">
+<meta property="og:description" content="Chia-Yu (Millie) Liu — hearing, language and mental health research. Incoming doctoral student, Institute of Brain Science, National Yang Ming Chiao Tung University.">
+<meta property="og:image" content="https://amy95031.github.io/img/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#faf8f2">
 <link rel="preload" as="font" type="font/woff2" href="type/newsreader.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="type/franklin.woff2" crossorigin>
@@ -126,6 +134,43 @@ figure.p img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-p
 figure.p figcaption{color:var(--fg);font-size:14px;line-height:1.5}
 figcaption .m{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
 
+/* opening stage: name, then a toy globe the little figure walks on.
+   The figure lives in its own block below the heading, so it can never cover the text. */
+.intro{--hw:clamp(200px,22vw,290px);--ww:calc(var(--hw)/2.612);--cap:clamp(150px,30svh,300px);
+  position:relative;min-height:calc(100svh - 56px);display:flex;flex-direction:column;overflow:hidden;background:var(--bg)}
+.intro h1{margin:0;padding:clamp(40px,11svh,110px) 24px 32px;text-align:center;font-size:clamp(40px,6.4vw,92px);line-height:1.05;font-weight:550;position:relative;z-index:2}
+.intro h1 .zh{margin-top:18px;font-size:clamp(16px,1.6vw,22px)}
+.zone{position:relative;margin-top:auto;height:calc(var(--hw) + var(--cap));padding-top:0}
+.layer{position:absolute;transform:translate3d(calc(var(--mx,0)*var(--d,0)*1px),calc(var(--my,0)*var(--d,0)*1px),0)}
+.layer img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+.o{width:var(--ow);z-index:1}
+.o1{--ow:clamp(64px,9vw,130px);left:8%;top:6%}.o2{--ow:clamp(70px,10vw,150px);right:8%;top:2%}
+.o3{--ow:clamp(56px,7vw,100px);left:18%;top:52%}.o4{--ow:clamp(60px,8vw,120px);right:17%;top:48%}
+.o5{--ow:clamp(40px,5vw,72px);left:34%;top:66%}
+.float{animation:float var(--t,7s) ease-in-out var(--delay,0s) infinite alternate}
+@keyframes float{from{transform:translateY(-8px) rotate(calc(var(--r,4deg)*-1))}to{transform:translateY(8px) rotate(var(--r,4deg))}}
+.pop{transition:transform .25s var(--ease)}
+@media (hover:hover) and (pointer:fine){.pop:hover{transform:scale(1.12) rotate(-4deg)}}
+.orb{left:50%;top:0;width:min(150vw,1500px);margin-left:calc(min(150vw,1500px)/-2);height:100%;z-index:0}
+.globe-in{position:absolute;left:0;right:0;top:calc(var(--hw) - 8px);opacity:0;transform:translateY(70px);animation:globeup 1.3s var(--ease) .3s forwards}
+@keyframes globeup{to{opacity:1;transform:none}}
+.spin{animation:spin 80s linear infinite}
+@keyframes spin{to{transform:rotate(-360deg)}}
+.walker{position:absolute;left:50%;top:0;width:var(--ww);margin-left:calc(var(--ww)/-2);z-index:2}
+.walker-bob{animation:bob .62s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes bob{from{transform:translateY(0) rotate(-1.5deg)}to{transform:translateY(-10px) rotate(1.5deg)}}
+.cloud{position:absolute;left:0;z-index:1;fill:none;stroke:var(--fg);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
+  opacity:.75;animation:drift var(--t) linear var(--dl) infinite}
+@keyframes drift{from{transform:translateX(-30vw)}to{transform:translateX(130vw)}}
+.plane{position:absolute;z-index:1;width:clamp(44px,5.4vw,80px);height:auto;left:-10vw;top:30%;animation:fly 16s linear 2s infinite}
+@keyframes fly{0%{transform:translate(0,30px) rotate(8deg)}50%{transform:translate(65vw,-50px) rotate(-6deg)}100%{transform:translate(125vw,6px) rotate(6deg)}}
+.rise{opacity:0;transform:translateY(22px);animation:rise .9s var(--ease) .25s forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+@media(max-width:700px){.intro h1{padding-top:clamp(36px,9svh,80px)}.o5{display:none}.o1{left:5%;top:12%}.o2{right:5%;top:8%}.o3{left:6%;top:56%}.o4{right:6%;top:54%}}
+
+.vig{float:right;width:112px;height:auto;margin:-6px 0 8px 16px;transition:transform .25s var(--ease)}
+@media (hover:hover) and (pointer:fine){.vig:hover{transform:rotate(-4deg) scale(1.06)}}
+@media(max-width:700px){.vig{width:76px}}
 /* education & experience: timeline */
 h2+.stage{margin-top:36px}
 .stage{position:relative;display:grid;grid-template-columns:var(--rail) var(--crest) minmax(0,1fr);
@@ -138,7 +183,7 @@ h2+.stage{margin-top:36px}
 .stage::after{content:"";position:absolute;left:calc(var(--rail) + var(--gut)/2 - 6px);top:6px;
   width:12px;height:12px;border-radius:50%;background:var(--blue)}
 .stage:first-of-type::after{background:var(--mark);border:2px solid var(--blue)}
-.yr{font-size:14.5px;line-height:1.5;text-align:right;color:var(--muted);
+.yr{text-wrap:balance;font-size:14.5px;line-height:1.5;text-align:right;color:var(--muted);
   font-variant-numeric:lining-nums tabular-nums}
 a.cr{display:flex;align-items:flex-start;justify-content:center;align-self:start;width:var(--crest);
   min-height:44px;text-decoration:none}
@@ -155,6 +200,7 @@ html[data-theme="dark"] a.cr{background:#fff;border-radius:8px;padding:6px;align
 .gal-strip::-webkit-scrollbar{display:none}
 .gal-item{flex:0 0 100%;scroll-snap-align:start;display:block;text-decoration:none}
 .gal-item img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.gal-item img[src$="banner.jpg"]{object-fit:contain}  /* wide banner: show all of it */
 .gal-bar{display:flex;align-items:center;gap:8px;margin-top:10px}
 .gal-bar button{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;
   background:var(--surface);border:1px solid var(--rule);cursor:pointer;color:var(--fg);font-size:16px;line-height:1}
@@ -241,6 +287,8 @@ figure img{transition:filter .15s ease}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *{animation:none!important;transition:none!important}
+  .rise,.globe-in{opacity:1;transform:none}
+  .layer{transform:none}
 }
 </style>
 <script>
@@ -265,9 +313,25 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('cont
   <button id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
 </div></nav>
 
+<div class="intro" id="intro">
+  <h1 class="rise">Chia-Yu (Millie) Liu<span class="zh">劉家瑜</span></h1>
+  <svg class="cloud" aria-hidden="true" style="top:22%;width:130px;--t:60s;--dl:-10s" viewBox="0 0 130 60"><path d="M22 52a16 16 0 0 1 2-32 24 24 0 0 1 46-6 20 20 0 0 1 30 14 14 14 0 0 1 6 24z"/></svg>
+  <svg class="cloud" aria-hidden="true" style="top:48%;width:90px;--t:80s;--dl:-45s" viewBox="0 0 130 60"><path d="M22 52a16 16 0 0 1 2-32 24 24 0 0 1 46-6 20 20 0 0 1 30 14 14 14 0 0 1 6 24z"/></svg>
+  <svg class="cloud" aria-hidden="true" style="top:14%;width:70px;--t:100s;--dl:-70s" viewBox="0 0 130 60"><path d="M22 52a16 16 0 0 1 2-32 24 24 0 0 1 46-6 20 20 0 0 1 30 14 14 14 0 0 1 6 24z"/></svg>
+  <div class="zone" aria-hidden="true">
+      <div class="layer o o1" style="--d:-26"><div class="float pop" style="--t:6s;--delay:0s;--r:4deg"><img src="img/hero/headphones.webp" alt="" width="260" height="220"></div></div>
+      <div class="layer o o2" style="--d:30"><div class="float pop" style="--t:7.5s;--delay:-2s;--r:4deg"><img src="img/hero/bubble.webp" alt="" width="260" height="220"></div></div>
+      <div class="layer o o3" style="--d:-40"><div class="float pop" style="--t:8s;--delay:-4s;--r:8deg"><img src="img/hero/book.webp" alt="" width="260" height="220"></div></div>
+      <div class="layer o o4" style="--d:44"><div class="float pop" style="--t:6.5s;--delay:-1s;--r:4deg"><img src="img/hero/brain.webp" alt="" width="260" height="220"></div></div>
+      <div class="layer o o5" style="--d:20"><div class="float pop" style="--t:9s;--delay:-3s;--r:10deg"><img src="img/hero/capsule.webp" alt="" width="260" height="220"></div></div>
+      <img class="plane" src="img/hero/plane.webp" alt="" width="260" height="210">
+      <div class="layer orb" style="--d:-8"><div class="globe-in"><div class="spin"><img src="img/hero/globe.webp" alt="" width="900" height="901"></div></div>
+        <div class="walker"><div class="walker-bob"><img src="img/hero/walker.webp" alt="" width="420" height="1097"></div></div></div>
+  </div>
+</div>
+
 <header class="hero"><div class="wrap hero-grid">
   <div>
-    <h1>Chia-Yu (Millie) Liu<span class="zh">劉家瑜</span></h1>
     <p class="bio">I work on hearing, language and mental health. My research uses
       <a href="#papers">meta-analysis</a> and large health datasets, and I have worked on behavioural and
       EEG studies of language and cognition. I completed a Master of Science in the Department of Audiology and Speech-Language Pathology at
@@ -372,9 +436,9 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('cont
     <div class="it"><p class="role">Programme</p><p class="org">Biomedical Engineering &times; Quantum Science Elite Program, UCLA</p><p class="desc">Ministry of Education Youth Overseas Dream scholarship. Mentor: Dean Hung-Rong Yen.</p>
       <div class="gal" data-gallery>
         <div class="gal-strip">
+          <a class="gal-item" data-zoom href="img/ucla-certificate.jpg" data-cap="Certificate of completion, UCLA, 2026."><img loading="lazy" src="img/ucla-certificate.jpg" alt="Receiving the certificate of completion"></a>
           <a class="gal-item" data-zoom href="img/ucla-banner.jpg" data-cap="Programme banner, UCLA, 2026."><img loading="lazy" src="img/ucla-banner.jpg" alt="Banner for the elite programme at UCLA"></a>
           <a class="gal-item" data-zoom href="img/ucla-group.jpg" data-cap="Programme participants, UCLA, 2026."><img loading="lazy" src="img/ucla-group.jpg" alt="Programme participants at UCLA"></a>
-          <a class="gal-item" data-zoom href="img/ucla-certificate.jpg" data-cap="Certificate of completion, UCLA, 2026."><img loading="lazy" src="img/ucla-certificate.jpg" alt="Receiving the certificate of completion"></a>
         </div>
         <div class="gal-bar">
           <button type="button" data-prev aria-label="Previous photo">&#8592;</button>
@@ -440,6 +504,7 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('cont
 </div></section>
 
 <section id="beyond"><div class="wrap">
+  <img class="vig" src="img/hero/sprout.webp" alt="" width="300" height="321" loading="lazy">
   <h2>Beyond research<span class="zh">研究以外</span></h2>
   <ul class="hon">
     <li><span class="y">2023&ndash;24</span><span class="t">UW Student Farm, University of Wisconsin&ndash;Madison<span class="tag">Volunteering</span><span class="s">Two hours a week on the student-run People&rsquo;s Farm, September 2023 to May 2024. A <a href="https://news.wisc.edu/a-harvest-for-all-from-the-peoples-farm/" target="_blank" rel="noopener">University of Wisconsin&ndash;Madison News photo gallery</a> covers one of the farm&rsquo;s harvests.</span></span></li>
@@ -527,6 +592,12 @@ if(!reduce&&'IntersectionObserver' in window){
   Array.prototype.forEach.call(d.querySelectorAll('ol.papers li,.stage'),function(el){io.observe(el)});
   root.classList.add('anim');
 }
+
+/* the opening stage follows the pointer a little */
+var st=d.getElementById('intro');
+if(st&&!reduce){var pf=0;st.addEventListener('pointermove',function(e){if(pf)return;pf=requestAnimationFrame(function(){
+  pf=0;var b=st.getBoundingClientRect();
+  st.style.setProperty('--mx',((e.clientX-b.left)/b.width-.5)*2);st.style.setProperty('--my',((e.clientY-b.top)/b.height-.5)*2)})},{passive:true})}
 
 /* full-size photo viewer */
 var vw=d.querySelector('dialog.viewer');
