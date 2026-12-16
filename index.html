@@ -144,7 +144,7 @@ figcaption .m{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
 .layer{position:absolute;transform:translate3d(calc(var(--mx,0)*var(--d,0)*1px),calc(var(--my,0)*var(--d,0)*1px),0)}
 .layer img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
 .o{width:var(--ow);z-index:1}
-.o1{--ow:clamp(64px,9vw,130px);left:8%;top:6%}.o2{--ow:clamp(70px,10vw,150px);right:8%;top:2%}
+.o2{--ow:clamp(70px,10vw,150px);right:8%;top:2%}
 .o3{--ow:clamp(56px,7vw,100px);left:18%;top:52%}.o4{--ow:clamp(60px,8vw,120px);right:17%;top:48%}
 .o5{--ow:clamp(52px,6vw,92px);left:30%;top:62%}
 .o6{--ow:clamp(52px,6vw,92px);right:23%;top:22%}
@@ -170,7 +170,7 @@ figcaption .m{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
 @keyframes fly{0%{transform:translate(0,30px) rotate(8deg)}50%{transform:translate(65vw,-50px) rotate(-6deg)}100%{transform:translate(125vw,6px) rotate(6deg)}}
 .rise{opacity:0;transform:translateY(22px);animation:rise .9s var(--ease) .25s forwards}
 @keyframes rise{to{opacity:1;transform:none}}
-@media(max-width:700px){.intro h1{padding-top:clamp(36px,9svh,80px)}.o5{left:34%;top:72%}.o6{right:auto;left:8%;top:33%}.o1{left:5%;top:12%}.o2{right:5%;top:8%}.o3{left:6%;top:56%}.o4{right:6%;top:54%}}
+@media(max-width:700px){.intro h1{padding-top:clamp(36px,9svh,80px)}.o5{left:34%;top:72%}.o6{right:auto;left:8%;top:33%}.o2{right:5%;top:8%}.o3{left:6%;top:56%}.o4{right:6%;top:54%}}
 
 .vig{float:right;width:112px;height:auto;margin:-6px 0 8px 16px;transition:transform .25s var(--ease)}
 @media (hover:hover) and (pointer:fine){.vig:hover{transform:rotate(-4deg) scale(1.06)}}
@@ -321,7 +321,6 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('cont
   <svg class="cloud" aria-hidden="true" style="top:48%;width:90px;--t:80s;--dl:-45s" viewBox="0 0 130 60"><path d="M22 52a16 16 0 0 1 2-32 24 24 0 0 1 46-6 20 20 0 0 1 30 14 14 14 0 0 1 6 24z"/></svg>
   <svg class="cloud" aria-hidden="true" style="top:14%;width:70px;--t:100s;--dl:-70s" viewBox="0 0 130 60"><path d="M22 52a16 16 0 0 1 2-32 24 24 0 0 1 46-6 20 20 0 0 1 30 14 14 14 0 0 1 6 24z"/></svg>
   <div class="zone">
-      <div class="layer o o1" style="--d:-26"><a class="hot" href="listening.html" aria-label="Listening in practice"><div class="float pop" style="--t:6s;--delay:0s;--r:4deg"><img src="img/hero/headphones.webp" alt="" width="260" height="220"></div></a></div>
       <div class="layer o o2" style="--d:30"><a class="hot" href="language.html" aria-label="Language"><div class="float pop" style="--t:7.5s;--delay:-2s;--r:4deg"><img src="img/hero/bubble.webp" alt="" width="260" height="220"></div></a></div>
       <div class="layer o o3" style="--d:-40"><a class="hot" href="training.html" aria-label="Training and teaching"><div class="float pop" style="--t:8s;--delay:-4s;--r:8deg"><img src="img/hero/book.webp" alt="" width="260" height="220"></div></a></div>
       <div class="layer o o4" style="--d:44"><a class="hot" href="brain.html" aria-label="Mind and brain"><div class="float pop" style="--t:6.5s;--delay:-1s;--r:4deg"><img src="img/hero/brain.webp" alt="" width="260" height="220"></div></a></div>
