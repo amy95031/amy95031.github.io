@@ -80,6 +80,14 @@ main section:nth-of-type(odd){background:var(--bg)}
 .cta{display:inline-flex;align-items:center;min-height:44px;margin-top:16px;padding:0 16px;border-radius:8px;
   font-size:14.5px;font-weight:500;text-decoration:none;background:var(--surface);border:1px solid var(--rule)}
 .cta:hover{border-color:var(--blue)}
+.items{list-style:none;margin:0;padding:0;max-width:760px}
+.items li{display:grid;grid-template-columns:128px minmax(0,1fr);gap:0 24px;padding:20px 0;border-top:1px solid var(--rule)}
+.items li:first-child{border-top:0;padding-top:0}
+.items .y{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+.items .org{margin:0;font-family:var(--serif);font-size:19px;font-weight:560;line-height:1.4;text-wrap:balance}
+.items .tag{display:inline-block;margin-left:10px;font-family:var(--sans);font-size:13px;font-weight:400;color:var(--blue)}
+.items .desc{margin:6px 0 0;font-size:15.5px;line-height:1.7;color:var(--muted);text-wrap:pretty}
+@media(max-width:700px){.items li{grid-template-columns:1fr;gap:4px}}
 .related{list-style:none;margin:0;padding:0;max-width:68ch}
 .related li{padding:14px 0;border-top:1px solid var(--rule)}
 .related li:first-child{border-top:0}
